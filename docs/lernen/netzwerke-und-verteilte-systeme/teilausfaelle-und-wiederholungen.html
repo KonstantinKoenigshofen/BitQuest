@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was weiß ein Aufrufer nach einem Timeout?">
+  <title>Teilausfälle und sichere Wiederholungen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Teilausfälle und sichere Wiederholungen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 5 von 7</p>
+            <h1>Teilausfälle und sichere Wiederholungen</h1>
+            <p class="hero-intro">Was weiß ein Aufrufer nach einem Timeout?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#timeout">Was weißt du nach Ablauf eines Zeitlimits?</a></li>
+              <li><a href="#idempotenz">Wann hat eine Wiederholung dieselbe fachliche Wirkung?</a></li>
+              <li><a href="#wiederholungen">Wann hilft ein weiterer Versuch und wann schadet er?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="timeout" tabindex="-1">Was weißt du nach Ablauf eines Zeitlimits?</h2>
+              <p>Ein <strong>Zeitlimit</strong> (<i lang="en">timeout</i>) begrenzt, wie lange der Aufrufer auf einen Schritt wartet. Wenn es abläuft, weiß er, dass er rechtzeitig keine Antwort erhalten hat. Der Auftrag kann auf dem Weg verloren gegangen sein, noch laufen oder bereits abgeschlossen sein. Eine Beendigung des Wartens stoppt entfernte Arbeit nur, wenn ein Abbruch vereinbart ist und wirksam ankommt.</p>
+              <h3>Auftrag verarbeitet, Antwort verloren</h3>
+              <ol>
+                <li>Der Aufrufer sendet einen Auftrag zum Erstellen einer Reservierung.</li>
+                <li>Der Dienst speichert die Reservierung erfolgreich und sendet die Bestätigung.</li>
+                <li>Die Bestätigung geht verloren. Der Aufrufer wartet bis zum Timeout und kennt das Ergebnis nicht.</li>
+                <li>Ein zweiter Auftrag mit neuer Kennung kann eine weitere Reservierung erzeugen.</li>
+              </ol>
+              <p>Dieser <strong>Teilausfall</strong> (<i lang="en">partial failure</i>) betrifft die Kommunikation, obwohl der Dienst arbeiten konnte. Eine Statusabfrage mit bekannter Auftragskennung kann helfen, das Ergebnis einzuordnen.</p>
+            </section>
+            <section>
+              <h2 id="idempotenz" tabindex="-1">Wann hat eine Wiederholung dieselbe fachliche Wirkung?</h2>
+              <p>Eine Operation ist <strong>idempotent</strong> (<i lang="en">idempotent</i>), wenn mehrmaliges Ausführen desselben Auftrags dieselbe beabsichtigte Wirkung hat wie einmaliges Ausführen. Einen Wert erneut auf „aktiv“ zu setzen kann diese Eigenschaft haben. Einen Zähler erneut um eins zu erhöhen hat sie nur mit einer zusätzlichen Regel gegen doppelte Ausführung. Prüfe auch Auswirkungen wie eine zweite Benachrichtigung.</p>
+              <p>Eine eindeutige Kennung für denselben Auftrag (<i lang="en">idempotency key</i>) erlaubt dem Dienst, Wiederholungen zu erkennen und das gespeicherte Ergebnis zurückzugeben. Kennung und Änderung sollten gemeinsam wirksam werden, etwa in derselben Transaktion. Verwende die Kennung bei jedem Versuch desselben Auftrags und speichere sie so lange, wie Wiederholungen eintreffen können. Welche Änderungen zusammengehören, erklärt die Einheit zu <a href="../datenbanktechnologien/transaktionen-und-nebenlaeufigkeit.html#acid-und-grenzen">Transaktionsgrenzen</a>.</p>
+            </section>
+            <section>
+              <h2 id="wiederholungen" tabindex="-1">Wann hilft ein weiterer Versuch und wann schadet er?</h2>
+              <p>Ein <strong>Wiederholungsversuch</strong> (<i lang="en">retry</i>) kann einen kurzen Verbindungsfehler überbrücken. Bei einem dauerhaft ungültigen Auftrag hilft er wenig. Bei Überlastung erhöht jeder zusätzliche Versuch die Last. Wenn mehrere Dienste jeweils selbst wiederholen, kann eine Anfrage viele zusätzliche Aufrufe auslösen.</p>
+              <p>Begrenze deshalb Versuche und Gesamtzeit. Vergrößere die Pause nach einem Fehlschlag (<i lang="en">backoff</i>) und variiere sie für unterschiedliche Aufrufer (<i lang="en">jitter</i>). Das verringert gleichzeitige Wiederholungen. Berücksichtige, wie lange der Ablauf insgesamt auf ein Ergebnis warten darf. Nutze eine Wiederholung bei schreibender Arbeit nur, wenn der Vertrag ihre Wirkung absichert. <a href="https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/">Amazon Builders’ Library zu Timeouts, Backoff und Jitter</a></p>
+              <p>Wenn die Versuche ausgeschöpft sind, kann ein Status wie „Ergebnis noch unklar“ richtig sein. Prüfe bei gehäuften Zeitlimits, ob sich Fehler, Antwortzeiten und Rückstau verschlechtern. Dazu passt die Einheit <a href="../softwarequalitaet-und-betrieb/beobachtbarkeit.html#betriebsindikatoren">Software im Betrieb beobachten</a>.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Ein Timeout beendet das Warten. Der fachliche Ausgang kann offenbleiben.</li>
+                <li>Idempotenz schützt vor zusätzlichen Wirkungen desselben Auftrags.</li>
+                <li>Begrenzte Versuche und wachsende, variierte Pausen schützen einen bereits belasteten Dienst.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Nach einem Timeout soll eine Reservierungsanfrage wiederholt werden. Der Dienst kann dieselbe Auftragskennung erkennen. Was muss für einen sicheren zweiten Versuch gelten?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Der Aufrufer sendet dieselbe Kennung mit demselben Auftrag. Der Dienst muss Kennung und Reservierung bei der ersten erfolgreichen Verarbeitung gemeinsam speichern und parallele Versuche mit dieser Kennung koordinieren. Dann kann er das bestehende Ergebnis liefern, wenn nur die Bestätigung verloren ging. Begrenze den erneuten Versuch durch die verbleibende Zeit für den gesamten Ablauf.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./kommunikation-zwischen-diensten.html">
+              <span>Vorherige Einheit</span>
+              <strong>Kommunikation zwischen Diensten</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./verteilte-daten-und-konsistenz.html">
+              <span>Nächste Einheit</span>
+              <strong>Verteilte Daten und Konsistenz</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

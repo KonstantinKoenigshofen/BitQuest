@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was bedeutet „gut genug“ für eine konkrete Anwendung?">
+  <title>Softwarequalität verstehen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Softwarequalität verstehen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 1 von 6</p>
+            <h1>Softwarequalität verstehen</h1>
+            <p class="hero-intro">Was bedeutet „gut genug“ für eine konkrete Anwendung?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#bedarf">Wer braucht welche Qualität?</a></li>
+              <li><a href="#qualitaetsmerkmale">Welche Eigenschaften lassen sich beurteilen?</a></li>
+              <li><a href="#messbares-ziel">Wie wird aus „schnell“ ein überprüfbares Ziel?</a></li>
+              <li><a href="#prioritaeten">Wie entscheidest du bei einem Zielkonflikt?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="bedarf" tabindex="-1">Wer braucht welche Qualität?</h2>
+              <p>Qualität zeigt sich daran, ob eine Anwendung ihre Aufgaben unter den erwarteten Bedingungen erfüllt. Kläre zuerst, wer sie benutzt, welche Abläufe besonders wichtig sind und was ein Fehler dort auslöst. Bei einer fehlerhaften Lagerbuchung müssen möglicherweise mehrere Teams ihre Bestände abgleichen. Eine langsam ladende Hilfeseite hat meist geringere Folgen.</p>
+              <p>Unterscheide Anforderungen an das Verhalten von Zielen an dessen Qualität. „Einen Bericht exportieren“ beschreibt eine Funktion. Die erlaubte Wartezeit, die Zugriffsrechte und die Übereinstimmung mit den Quelldaten machen daraus prüfbare Erwartungen an diese Funktion.</p>
+            </section>
+            <section>
+              <h2 id="qualitaetsmerkmale" tabindex="-1">Welche Eigenschaften lassen sich beurteilen?</h2>
+              <dl>
+                <dt>Korrektheit (<i lang="en">correctness</i>)</dt>
+                <dd>Erfüllt die Anwendung die fachlichen Regeln auch an Grenzen? Ein Export enthält zum Beispiel alle und nur die Datensätze des gewählten Zeitraums.</dd>
+                <dt>Zuverlässigkeit (<i lang="en">reliability</i>)</dt>
+                <dd>Erfüllt die Anwendung ihre Aufgabe über längere Zeit und unter erwarteten Störungen? Ein erneut gesendeter Auftrag darf etwa keine zweite Buchung auslösen.</dd>
+                <dt>Benutzbarkeit (<i lang="en">usability</i>)</dt>
+                <dd>Können die vorgesehenen Personen ihre Aufgabe verstehen und ausführen? Prüfe mit typischen Aufgaben etwa, ob sie Fehlermeldungen verstehen und Formulare per Tastatur bedienen können.</dd>
+                <dt>Sicherheit (<i lang="en">security</i>)</dt>
+                <dd>Sind Daten und Funktionen vor unberechtigtem Zugriff oder Veränderung geschützt? Prüfe zum Beispiel, ob ein Bericht nur für die vorgesehenen Rollen abrufbar ist.</dd>
+                <dt>Leistung (<i lang="en">performance</i>)</dt>
+                <dd>Wie schnell reagiert die Anwendung und wie viel Last bewältigt sie dabei? Halte sowohl die Antwortzeit als auch die Zahl gleichzeitiger Vorgänge fest.</dd>
+                <dt>Wartbarkeit (<i lang="en">maintainability</i>)</dt>
+                <dd>Wie sicher und mit welchem Aufwand kann das Team Fehler finden und typische Änderungen umsetzen? Eine Änderung an einer Fachregel sollte sich auffinden und verlässlich prüfen lassen.</dd>
+              </dl>
+            </section>
+            <section>
+              <h2 id="messbares-ziel" tabindex="-1">Wie wird aus „schnell“ ein überprüfbares Ziel?</h2>
+              <p>Beschreibe den konkreten Ablauf, seine Bedingungen, den Messpunkt und die Grenze für ein akzeptables Ergebnis. Ein mögliches Ziel betrifft die Kundensuche. In einem 15-minütigen Test mit 30 gleichzeitig aktiven Personen und 100.000 Kundeneinträgen liefern mindestens 95 Prozent aller Suchvorgänge binnen zwei Sekunden ein korrektes Ergebnis. Gemessen wird vom Auslösen der Suche im Browser bis zur sichtbaren Ergebnisliste. Fehler und Zeitüberschreitungen zählen als verfehlte Vorgänge.</p>
+              <p>Das Ergebnis gilt zunächst für diese Last und diese Daten. Wähle Bedingungen, die zur Nutzung passen, und vereinbare, wann ihr das Ziel erneut prüft. Wie du solche Ziele für Architekturentscheidungen formulierst, vertieft die Einheit zu <a href="../softwarearchitektur/anforderungen-und-qualitaetsziele.html#messbarkeit">Anforderungen und Qualitätszielen</a>.</p>
+            </section>
+            <section>
+              <h2 id="prioritaeten" tabindex="-1">Wie entscheidest du bei einem Zielkonflikt?</h2>
+              <p>Lege mit den Betroffenen zuerst Mindestanforderungen fest. Die Prüfung einer Zugriffsberechtigung kann Wartezeit verursachen. Wenn nur berechtigte Personen einen Bericht sehen dürfen, bleibt diese Schutzanforderung verbindlich. Vergleiche deshalb Möglichkeiten wie eine effizientere Abfrage oder ein kleineres Ergebnis bei gleichbleibender Berechtigungsprüfung.</p>
+              <p>Gewichte die übrigen Ziele nach den Folgen einer Verfehlung. Halte fest, wer die Folgen trägt, wie du sie misst und welche Verbesserung im Verhältnis zu ihrem Aufwand lohnt. Eine im Team vereinbarte Mindestgrenze erleichtert die nächste Freigabeentscheidung.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Die Aufgabe, ihre Nutzer und die Fehlerfolgen bestimmen, was gut genug ist.</li>
+                <li>Ein überprüfbares Ziel nennt Ablauf, Bedingungen, Messpunkt und Grenze.</li>
+                <li>Verbindliche Mindestanforderungen setzen den Rahmen für die Abwägung.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine neue Berichtsfunktion ist unter typischer Last zu langsam. Ohne Prüfung der Zugriffsrechte würde sie das Zeitziel erreichen. Wie entscheidest du über die Freigabe?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Behalte die Berechtigungsprüfung als verbindliche Mindestanforderung bei. Suche nach einer Änderung, die denselben Schutz bietet, und miss Antwortzeit und korrekte Ergebnisse erneut unter denselben Bedingungen. Falls das Zeitziel verhandelbar ist, kläre mit den Betroffenen, welche Wartezeit für den Ablauf vertretbar ist. Halte die vereinbarte Grenze vor der Freigabe fest.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+            <a href="./wartbarkeit.html">
+              <span>Nächste Einheit</span>
+              <strong>Software wartbar halten</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

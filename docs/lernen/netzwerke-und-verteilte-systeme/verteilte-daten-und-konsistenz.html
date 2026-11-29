@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was bedeutet „aktuell“, wenn mehrere Rechner Kopien derselben Daten halten?">
+  <title>Verteilte Daten und Konsistenz · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Verteilte Daten und Konsistenz</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 6 von 7</p>
+            <h1>Verteilte Daten und Konsistenz</h1>
+            <p class="hero-intro">Was bedeutet „aktuell“, wenn mehrere Rechner Kopien derselben Daten halten?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#replikation">Wann gilt eine Änderung als übernommen?</a></li>
+              <li><a href="#konsistenz">Welche Zusage braucht der Lesezugriff?</a></li>
+              <li><a href="#cap">Welche Entscheidung erzwingt eine Netztrennung?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="replikation" tabindex="-1">Wann gilt eine Änderung als übernommen?</h2>
+              <p>Bei der <strong>Replikation</strong> (<i lang="en">replication</i>) halten mehrere Rechner Kopien derselben Daten. So können weitere Knoten Lesezugriffe übernehmen oder bei einem Ausfall einspringen. Bei <strong>synchroner Replikation</strong> wartet die Bestätigung einer Änderung darauf, dass die erforderlichen Kopien die vereinbarte Bestätigung geben. Welche Knoten und welcher Speicherzustand dafür zählen, entscheidet das konkrete Verfahren.</p>
+              <p>Bei <strong>asynchroner Replikation</strong> kann der schreibende Knoten bestätigen, bevor andere die Änderung übernommen haben. Ein anderer Knoten kann noch den alten Stand liefern. Fällt der erste vor der Übertragung aus und übernimmt eine zurückliegende Kopie, können zuvor bestätigte Änderungen fehlen. Die Datenbankeinheit erklärt, wie <a href="../datenbanktechnologien/verteilte-datenbanken.html#replikation">Replikation und Übernahme beim Ausfall</a> zusammenhängen.</p>
+            </section>
+            <section>
+              <h2 id="konsistenz" tabindex="-1">Welche Zusage braucht der Lesezugriff?</h2>
+              <p>Ein Modell <strong>starker Konsistenz</strong> (<i lang="en">strong consistency</i>) ist die <strong>Linearisierbarkeit</strong> (<i lang="en">linearizability</i>). Sie lässt Zugriffe wie Operationen auf einer einzigen Kopie erscheinen und respektiert deren reale Reihenfolge. Ein abgeschlossener Schreibvorgang wird von einer später beginnenden Leseoperation berücksichtigt, sofern ihn inzwischen keine weitere Änderung ersetzt hat.</p>
+              <p>Bei <strong>letztendlicher Konsistenz</strong> (<i lang="en">eventual consistency</i>) dürfen Kopien vorübergehend unterschiedliche Werte zeigen. Wenn keine neuen Änderungen hinzukommen und die Übertragung gelingt, gleichen sich die Kopien nach dem vorgesehenen Verfahren an. Daraus folgt keine feste Frist für die Angleichung. Synchrone Übernahme allein bestimmt auch noch nicht, von welchem Knoten eine Leseoperation ihren Wert bekommt.</p>
+              <p>Wähle die Zusage nach der Wirkung eines veralteten Ergebnisses. Eine kurz nachlaufende Trefferliste kann vertretbar sein. Wenn eine Freigabe bereits entzogen wurde, braucht eine Berechtigungsentscheidung eine verlässliche Quelle für diesen Zustand.</p>
+            </section>
+            <section>
+              <h2 id="cap" tabindex="-1">Welche Entscheidung erzwingt eine Netztrennung?</h2>
+              <p>Das <strong>CAP-Theorem</strong> betrachtet starke Konsistenz (<i lang="en">consistency</i>), Verfügbarkeit (<i lang="en">availability</i>) und Toleranz gegenüber Netztrennungen (<i lang="en">partition tolerance</i>). Eine <strong>Netzwerkpartition</strong> trennt erreichbare Knoten voneinander, obwohl sie weiterlaufen. Verfügbarkeit bedeutet hier, dass Anfragen an funktionierende Knoten auch während der Trennung erfolgreich bearbeitet werden können.</p>
+              <h3>Zwei Standorte verlieren die Verbindung</h3>
+              <ol>
+                <li>Standort A bestätigt den Entzug einer Freigabe. B kann die Änderung wegen der Trennung nicht erfahren.</li>
+                <li>Eine Anfrage an B will wissen, ob die Freigabe noch gilt. B kann seinen lokalen Stand liefern und riskiert damit einen veralteten Wert.</li>
+                <li>Soll die Antwort verbindlich aktuell sein, muss B diese Operation ablehnen oder auf Abstimmung warten.</li>
+              </ol>
+              <p>Während einer Partition kannst du für denselben gemeinsam gespeicherten Zustand starke Konsistenz und vollständige Verfügbarkeit nicht zugleich zusagen. Plane die Entscheidung für den konkreten Zugriff. Eine lesende Übersicht kann anders reagieren als das Ausführen einer geschützten Aktion. <a href="../datenbanktechnologien/verteilte-datenbanken.html#koordination-und-cap">CAP im Bereich Datenbanktechnologien</a> und <a href="https://cs.nyu.edu/~apanda/classes/sp25/papers/gilbert02brewers.pdf">Gilbert und Lynch zur formalen Fassung des Theorems</a></p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Bei Replikation bestimmen Bestätigung und Lesepfad, welche Änderungen Nutzer sehen können.</li>
+                <li>Letztendliche Konsistenz erlaubt zwischenzeitlich verschiedene Werte und gibt allein keine Frist für die Angleichung.</li>
+                <li>Bei einer Netztrennung musst du für kritische Zugriffe festlegen, wann ein Knoten antworten darf.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein Nutzer liest unmittelbar auf einem anderen Knoten, nachdem eine Änderung bestätigt wurde. Der andere Knoten zeigt den alten Wert. Lässt sich daraus auf einen Verlust der Änderung schließen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Der lesende Knoten kann hinterherhinken. Bei asynchroner Replikation ist das mit einer bestätigten Änderung vereinbar. Prüfe, welcher Knoten die Änderung bestätigt hat und welche Garantie der Lesepfad bietet. Wenn der erste Knoten vor der Übertragung ausgefallen ist, musst du zusätzlich prüfen, ob seine bestätigten Änderungen auf einer erreichbaren Kopie erhalten sind.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./teilausfaelle-und-wiederholungen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Teilausfälle und sichere Wiederholungen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./zeit-reihenfolge-und-koordination.html">
+              <span>Nächste Einheit</span>
+              <strong>Zeit, Reihenfolge und Koordination</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

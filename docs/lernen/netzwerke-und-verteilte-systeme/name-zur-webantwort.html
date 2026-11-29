@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was passiert, wenn ich eine HTTPS-Adresse aufrufe?">
+  <title>Vom Namen zur Webantwort · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Vom Namen zur Webantwort</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 3 von 7</p>
+            <h1>Vom Namen zur Webantwort</h1>
+            <p class="hero-intro">Was passiert, wenn ich eine HTTPS-Adresse aufrufe?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#dns-verbindung-tls">Welche Schritte führen zur gesicherten Verbindung?</a></li>
+              <li><a href="#http">Was sagt die HTTP-Antwort aus?</a></li>
+              <li><a href="#caching">Wann kommt die Antwort aus einem Zwischenspeicher?</a></li>
+              <li><a href="#fehlersuche">An welcher Stelle ist der Ablauf gescheitert?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="dns-verbindung-tls" tabindex="-1">Welche Schritte führen zur gesicherten Verbindung?</h2>
+              <p>In <code>https://bitquest.example/lernen</code> bezeichnet <code>bitquest.example</code> den Host und <code>/lernen</code> den angefragten Pfad. Wenn der Browser passende DNS-Daten oder eine offene Verbindung weiterverwenden kann, fallen einige der folgenden Schritte weg.</p>
+              <ol>
+                <li><strong>Namensauflösung.</strong> Das <strong>Domain Name System</strong> (DNS) liefert zu einem Hostnamen unter anderem IP-Adressen. Der angefragte Resolver kann die Antwort aus seinem Zwischenspeicher liefern. Ein Name kann zu mehreren Adressen führen. <a href="https://www.rfc-editor.org/rfc/rfc1034">RFC 1034 zu DNS</a></li>
+                <li><strong>Verbindungsaufbau.</strong> Der Browser stellt eine Verbindung her, gewöhnlich zum HTTPS-Port 443. HTTP/1.1 und HTTP/2 verwenden bei HTTPS TCP und anschließend TLS. HTTP/3 nutzt QUIC über UDP und integriert den TLS-Verbindungsaufbau. <a href="https://www.rfc-editor.org/rfc/rfc9114#section-3">RFC 9114 zu HTTP/3</a></li>
+                <li><strong>Gesicherter Kanal.</strong> Bei <strong>TLS</strong> (<i lang="en">Transport Layer Security</i>) vereinbaren die Seiten Schlüssel für Verschlüsselung und Integrität. Der Browser prüft unter anderem, ob das Serverzertifikat für den angefragten Namen gültig ist und zu einer vertrauenswürdigen Ausstellungsstelle führt. Damit kann er die Identität des TLS-Gegenübers prüfen. <a href="https://www.rfc-editor.org/rfc/rfc8446">RFC 8446 zu TLS</a> und <a href="https://www.rfc-editor.org/rfc/rfc9525">RFC 9525 zur Dienstidentität</a></li>
+              </ol>
+            </section>
+            <section>
+              <h2 id="http" tabindex="-1">Was sagt die HTTP-Antwort aus?</h2>
+              <p>Eine <strong>HTTP-Anfrage</strong> (<i lang="en">request</i>) benennt unter anderem Methode und Ziel. Beispielsweise fragt <code>GET</code> eine Darstellung einer Ressource ab. Kopfzeilen (<i lang="en">headers</i>) liefern Zusatzinformationen. Einige Methoden senden auch einen Inhalt (<i lang="en">body</i>). Die <strong>Antwort</strong> (<i lang="en">response</i>) enthält einen Statuscode, Kopfzeilen und gegebenenfalls Inhalt.</p>
+              <p><code>200 OK</code> signalisiert Erfolg gemäß der Methode. <code>404 Not Found</code> signalisiert, dass der antwortende Dienst die Ressource nicht gefunden hat oder ihre Existenz nicht offenlegt. <code>503 Service Unavailable</code> kann auf eine vorübergehend nicht verfügbare Verarbeitung hinweisen. Ein vorgeschalteter Dienst kann die Antwort erstellt haben. Prüfe deshalb, welche Komponente den Status erzeugt hat. <a href="https://www.rfc-editor.org/rfc/rfc9110#section-15">RFC 9110 zu HTTP-Statuscodes</a></p>
+            </section>
+            <section>
+              <h2 id="caching" tabindex="-1">Wann kommt die Antwort aus einem Zwischenspeicher?</h2>
+              <p>Beim <strong>Caching</strong> speichert der Browser oder ein vorgeschalteter Cache Antworten, die sich wiederverwenden lassen. Wenn die Cache-Regeln es erlauben, lässt sich eine frische Antwort innerhalb der vorgegebenen Gültigkeitszeit ohne erneute Prüfung beim ursprünglichen Server verwenden. Bei einer bedingten Anfrage sendet der Client zum Beispiel den bisherigen Versionskenner (<code>ETag</code>) mit. <code>304 Not Modified</code> weist ihn an, den gespeicherten Inhalt weiterzuverwenden. Dadurch spart er Übertragung, muss aber bis zur Bestätigung warten. <a href="https://www.rfc-editor.org/rfc/rfc9111">RFC 9111 zu HTTP-Caching</a></p>
+              <p>Wenn ein Inhalt älter als erwartet erscheint, prüfe, ob ein Cache beteiligt ist und welche Gültigkeit für die Antwort gilt. Der DNS-Cache bewahrt Namensauflösungen auf, der HTTP-Cache bewahrt Antworten auf.</p>
+            </section>
+            <section>
+              <h2 id="fehlersuche" tabindex="-1">An welcher Stelle ist der Ablauf gescheitert?</h2>
+              <dl>
+                <dt>Fehler bei der Namensauflösung</dt>
+                <dd>Der Browser hat keine verwendbare Zieladresse erhalten. Prüfe den eingegebenen Namen und ob der Resolver eine brauchbare Antwort liefert.</dd>
+                <dt>Zertifikatsfehler</dt>
+                <dd>Der Browser konnte die Identität des TLS-Gegenübers nicht bestätigen. Prüfe etwa, ob Name, Gültigkeitszeit und Zertifikatskette zum erwarteten Dienst passen.</dd>
+                <dt>HTTP-Fehlerantwort</dt>
+                <dd>Eine Komponente hat eine HTTP-Antwort geliefert. Bei 404 prüfst du Zielpfad und Weiterleitung. Bei 503 prüfst du anhand der beteiligten Komponenten, ob erst der nachgelagerte Dienst scheiterte. Bei der Zuordnung helfen <a href="../softwarequalitaet-und-betrieb/beobachtbarkeit.html#logs-metriken-traces">Protokolle, Metriken und Laufzeitspuren</a>.</dd>
+              </dl>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>DNS liefert Zieladressen. TLS schützt die Übertragung und prüft die Dienstidentität. HTTP beschreibt den fachlichen Austausch über das Webprotokoll.</li>
+                <li>Ein Statuscode beschreibt die Sicht der antwortenden Komponente.</li>
+                <li>Ordne die sichtbare Fehlermeldung dem Schritt zu, der sie erzeugt hat.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Dieselbe HTTPS-Adresse führt einmal zu einer Zertifikatswarnung und später zu 404. Welche unterschiedlichen Prüfungen ergeben sich daraus?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Die Warnung betrifft die Identität des TLS-Gegenübers. Prüfe den Namen, die Gültigkeit und die Vertrauenskette des Zertifikats. 404 ist bereits eine HTTP-Antwort. Prüfe den angefragten Pfad und die Weiterleitung der Anfrage beim antwortenden Dienst. Aus 404 allein folgt nicht, dass alle nachgelagerten Dienste erreichbar waren.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./transport-und-verbindungen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Transport und Verbindungen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./kommunikation-zwischen-diensten.html">
+              <span>Nächste Einheit</span>
+              <strong>Kommunikation zwischen Diensten</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie gelangt eine Änderung kontrolliert von der Entwicklung zu den Nutzern?">
+  <title>Software ausliefern und Änderungen zurücknehmen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Software ausliefern und Änderungen zurücknehmen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 4 von 6</p>
+            <h1>Software ausliefern und Änderungen zurücknehmen</h1>
+            <p class="hero-intro">Wie gelangt eine Änderung kontrolliert von der Entwicklung zu den Nutzern?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#vom-commit-zum-build">Wie wird aus einer Codeänderung eine auslieferbare Version?</a></li>
+              <li><a href="#ci-cd">Was wird bei CI/CD automatisiert?</a></li>
+              <li><a href="#schrittweise-freigabe">Wie begrenzt du die Auswirkungen einer Freigabe?</a></li>
+              <li><a href="#rollback">Was setzt ein Rollback tatsächlich zurück?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="vom-commit-zum-build" tabindex="-1">Wie wird aus einer Codeänderung eine auslieferbare Version?</h2>
+              <ol>
+                <li><strong>Versionsverwaltung (<i lang="en">version control</i>).</strong> Ein Commit hält einen konkreten Quellstand fest. Verknüpfe die Auslieferung mit diesem Stand, damit das Team später feststellen kann, welche Änderungen tatsächlich laufen.</li>
+                <li><strong>Build.</strong> Der Build übersetzt oder bündelt den Quellcode und erzeugt ein auslieferbares Ergebnis, etwa ein Paket oder Container-Image. Erzeuge einen identifizierbaren Stand und verwende dasselbe geprüfte Ergebnis in den nachfolgenden Umgebungen. So stammt der produktive Stand aus dem Build, den ihr geprüft habt.</li>
+                <li><strong>Konfiguration und Umgebungen.</strong> Test und Produktion können dieselbe Programmversion verwenden und sich etwa bei Datenbankverbindung, Ressourcen und Zugangsdaten unterscheiden. Halte fest, welche Konfiguration produktiv gilt, und stelle Zugangsdaten getrennt von Quellcode und Build bereit. Prüfe Annahmen, die wegen anderer Last oder Daten nur unter Produktionsbedingungen gelten.</li>
+              </ol>
+            </section>
+            <section>
+              <h2 id="ci-cd" tabindex="-1">Was wird bei CI/CD automatisiert?</h2>
+              <p><strong>Kontinuierliche Integration</strong> (<i lang="en">continuous integration</i>, CI) bedeutet, Änderungen häufig zusammenzuführen und den integrierten Stand automatisch zu prüfen. Ein typischer Ablauf baut die Anwendung, führt Tests aus und meldet Fehler früh zurück.</p>
+              <p><strong>Continuous Delivery</strong> hält erfolgreich geprüfte Stände auslieferbar. Der Schritt in die Produktion kann eine bewusste Freigabe erfordern. Bei <strong>Continuous Deployment</strong> folgt die produktive Bereitstellung automatisch, wenn die festgelegten Prüfungen bestanden sind. Die automatische Abfolge macht sichtbar, welcher Stand in welcher Umgebung bereitgestellt und geprüft wurde.</p>
+            </section>
+            <section>
+              <h2 id="schrittweise-freigabe" tabindex="-1">Wie begrenzt du die Auswirkungen einer Freigabe?</h2>
+              <p>Eine <strong>schrittweise Freigabe</strong> (<i lang="en">progressive rollout</i>) macht eine Version zunächst für einen kleinen Teil der Nutzer oder Anfragen verfügbar. Beobachte in dieser Gruppe einen wichtigen Ablauf und vergleiche Fehler und Antwortzeiten mit dem bisherigen Stand. Lege vorab fest, wie lange oder für wie viele Vorgänge du beobachtest, wann du erweiterst und wann du anhältst.</p>
+              <p>Ein Funktionsschalter (<i lang="en">feature flag</i>) kann die Bereitstellung des Codes von der Aktivierung einer Funktion trennen. Während beide Versionsstände laufen, müssen gemeinsam genutzte Schnittstellen und Daten kompatibel bleiben. Eine kleine Testgruppe begrenzt die Folgen nur, wenn ihre Änderungen an gemeinsam genutzten Daten ebenfalls kontrolliert sind.</p>
+            </section>
+            <section>
+              <h2 id="rollback" tabindex="-1">Was setzt ein Rollback tatsächlich zurück?</h2>
+              <p>Ein <strong>Rollback</strong> kann eine frühere Programmversion wieder bereitstellen oder einen Funktionsschalter zurücksetzen. Bereits bestätigte Schreibvorgänge bleiben dabei wirksam. Hat die neue Version eine Spalte gelöscht oder Werte in ein anderes Format umgewandelt, kann die vorherige Version an diesem Datenstand scheitern.</p>
+              <p>Prüfe vor der Freigabe, ob die Vorgängerversion das aktuelle Schema und die neu geschriebenen Werte versteht. Führe irreversible Schritte möglichst getrennt und erst nach der Umstellung durch. Brauchst du eine Datenkorrektur, plane sie eigens. Eine Wiederherstellung aus einer Sicherung kann auch korrekte spätere Änderungen betreffen. Die Datenbankeinheit vertieft <a href="../datenbanktechnologien/anwendung-und-betrieb.html#migrationen">kompatible Schemamigrationen</a>.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Eine Freigabe muss auf Quellstand, Build und produktive Konfiguration zurückführbar sein.</li>
+                <li>Erweitere einen Rollout anhand beobachteter Nutzerabläufe und vereinbarter Grenzen.</li>
+                <li>Prüfe beim Rückweg sowohl die Programmversion als auch den Datenzustand.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Die neue Version löscht bei der Migration eine Spalte, auf die die bisherige Version zugreift. Kannst du bei Problemen allein den alten Build erneut bereitstellen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Die frühere Version erwartet die gelöschte Spalte und kann damit am neuen Schema scheitern. Für einen sicheren Rückweg hättest du die Spalte zunächst behalten, die Zugriffe umgestellt und sie erst in einer eigenen Migration entfernt. Ist sie bereits gelöscht, prüfe eine gezielte Korrektur oder Wiederherstellung und berücksichtige dabei alle Änderungen seit der Sicherung.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./aenderungen-ueberpruefen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Änderungen überprüfen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+            <a href="./beobachtbarkeit.html">
+              <span>Nächste Einheit</span>
+              <strong>Software im Betrieb beobachten</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

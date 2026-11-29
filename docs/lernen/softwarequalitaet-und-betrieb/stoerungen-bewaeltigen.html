@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was ist zu tun, wenn eine Anwendung ausfällt oder falsche Ergebnisse liefert?">
+  <title>Störungen bewältigen und aus ihnen lernen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Störungen bewältigen und aus ihnen lernen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 6 von 6</p>
+            <h1>Störungen bewältigen und aus ihnen lernen</h1>
+            <p class="hero-intro">Was ist zu tun, wenn eine Anwendung ausfällt oder falsche Ergebnisse liefert?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#auswirkungen">Wie schätzt du Auswirkungen und Dringlichkeit ein?</a></li>
+              <li><a href="#dienst-wiederherstellen">Wie stellst du den Dienst kontrolliert wieder her?</a></li>
+              <li><a href="#wiederherstellungsziele">Wie lange darf der Ausfall dauern und wie viele Daten dürfen fehlen?</a></li>
+              <li><a href="#aus-vorfaellen-lernen">Wie entstehen aus einem Vorfall konkrete Verbesserungen?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="auswirkungen" tabindex="-1">Wie schätzt du Auswirkungen und Dringlichkeit ein?</h2>
+              <p>Ein Vorfall (<i lang="en">incident</i>) kann ein Ausfall sein oder ein System, das scheinbar normal antwortet und fehlerhafte Ergebnisse liefert. Kläre seit wann welcher Ablauf betroffen ist, wer ihn braucht und ob sich der Schaden weiter vergrößert. Prüfe bei falschen Ergebnissen, ob fehlerhafte Daten gespeichert oder an andere Systeme weitergegeben wurden.</p>
+              <p>Halte erste Beobachtungen und Zeitpunkte fest. Vereinbare, wer Maßnahmen koordiniert und wer Betroffene informiert. Wenn fehlerhafte Schreibvorgänge den Schaden vergrößern, kann es sinnvoll sein, diesen Teil vorübergehend anzuhalten und den übrigen Dienst verfügbar zu halten.</p>
+            </section>
+            <section>
+              <h2 id="dienst-wiederherstellen" tabindex="-1">Wie stellst du den Dienst kontrolliert wieder her?</h2>
+              <p>Wähle eine Maßnahme, die den beobachteten Schaden begrenzt und deren Wirkung du schnell prüfen kannst. Je nach Ursache kann das ein deaktivierter Funktionsschalter, das Umschalten auf eine gesunde Instanz, ein Rollback auf einen kompatiblen Stand oder die Wiederherstellung von Daten sein. Die genaue Ursache kannst du weiter untersuchen, sobald der Schaden begrenzt ist.</p>
+              <p>Prüfe anschließend den betroffenen Nutzerablauf und die Qualität der Ergebnisse. Kläre, ob während der Störung Vorgänge verloren gegangen, doppelt ausgeführt oder fehlerhaft bestätigt worden sind. Ein wieder erreichbarer Dienst kann noch eine gezielte Nachbearbeitung der Daten brauchen.</p>
+            </section>
+            <section>
+              <h2 id="wiederherstellungsziele" tabindex="-1">Wie lange darf der Ausfall dauern und wie viele Daten dürfen fehlen?</h2>
+              <dl>
+                <dt>Zielzeit für die Wiederherstellung (<i lang="en">recovery time objective</i>, RTO)</dt>
+                <dd>Wie lange darf der vereinbarte Dienst ausfallen? Bei einem RTO von zwei Stunden muss der vorgesehene Nutzerablauf innerhalb von zwei Stunden nach Beginn der Unterbrechung wieder nutzbar sein.</dd>
+                <dt>Ziel für den Wiederherstellungspunkt (<i lang="en">recovery point objective</i>, RPO)</dt>
+                <dd>Wie weit darf der wiederherstellbare Datenstand zurückliegen? Bei einem RPO von 15 Minuten und einem Ausfall um 14:30 Uhr muss ein Stand von 14:15 Uhr oder später wiederherstellbar sein.</dd>
+              </dl>
+              <p>Ein <strong>Backup</strong> ist eine Sicherungskopie. Im <strong>Wiederherstellungstest</strong> (<i lang="en">restore test</i>) stellst du sie in einer getrennten Umgebung wieder her und prüfst Datensätze, Berechtigungen und einen wichtigen Nutzerablauf. Miss, welcher Stand erreichbar ist und wie lange Auswahl, Einspielen und Prüfung dauern. Wiederhole den Test, wenn Datenmenge oder Verfahren sich wesentlich ändern. Die Datenbankeinheit vertieft <a href="../datenbanktechnologien/anwendung-und-betrieb.html#backup-und-restore">Backup und Restore</a>.</p>
+            </section>
+            <section>
+              <h2 id="aus-vorfaellen-lernen" tabindex="-1">Wie entstehen aus einem Vorfall konkrete Verbesserungen?</h2>
+              <p>Rekonstruiere nach der akuten Störung die Abfolge vom ersten Signal bis zur Wiederherstellung. Gleiche Änderungen, Messungen und Beobachtungen ab. Trenne den Auslöser von den Bedingungen, die seine Wirkung ermöglicht haben. Ein fehlerhafter Import kann der Auslöser sein. Eine fehlende Plausibilitätsprüfung und eine verspätete Erkennung erklären, wie sich der Fehler ausbreiten konnte.</p>
+              <p>Vereinbare wenige Maßnahmen mit Zuständigkeit, Termin und überprüfbarem Ergebnis. Eine Verbesserung kann zum Beispiel verlangen, dass ein Import mit unerwartet leeren Pflichtfeldern vor dem Schreiben stoppt und einen verständlichen Hinweis auslöst. Spiele den bekannten Fehlerfall erneut durch. Damit prüfst du, ob die Maßnahme künftige Fehler verhindert oder ihre Folgen begrenzt.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Schätze die Auswirkungen auf Nutzer und Daten ein und begrenze weiteren Schaden.</li>
+                <li>RTO begrenzt die Ausfallzeit. RPO begrenzt, wie weit der wiederherstellbare Stand zurückliegen darf.</li>
+                <li>Leite aus der Ursachenanalyse konkrete Maßnahmen ab und prüfe ihre Wirkung.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein Wiederherstellungstest dauert 45 Minuten. Der jüngste wiederhergestellte Stand liegt 25 Minuten vor dem simulierten Ausfall. Das RTO beträgt zwei Stunden, das RPO 15 Minuten. Was folgt daraus?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Das Wiederherstellen passt in den Zeitrahmen. Für den RTO-Nachweis müssen Erkennung, Entscheidung, Wiederherstellung und Freigabe des Nutzerablaufs zusammen innerhalb von zwei Stunden liegen. Der Datenstand verfehlt das RPO um zehn Minuten. Prüfe häufigere Sicherungen oder eine Wiederherstellung mit fortlaufend gesicherten Protokollen. Wiederhole den Test mit Zeitmessung ab dem simulierten Ausfall und kontrolliere den erreichten Datenstand.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./beobachtbarkeit.html">
+              <span>Vorherige Einheit</span>
+              <strong>Software im Betrieb beobachten</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

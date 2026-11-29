@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie einigen sich mehrere Rechner auf eine Reihenfolge oder einen gemeinsamen Zustand?">
+  <title>Zeit, Reihenfolge und Koordination · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Zeit, Reihenfolge und Koordination</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 7 von 7</p>
+            <h1>Zeit, Reihenfolge und Koordination</h1>
+            <p class="hero-intro">Wie einigen sich mehrere Rechner auf eine Reihenfolge oder einen gemeinsamen Zustand?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#uhren-und-kausalitaet">Was sagt ein Zeitstempel über Ursache und Wirkung?</a></li>
+              <li><a href="#leader-und-quorum">Wer darf eine Entscheidung bestätigen?</a></li>
+              <li><a href="#konsens">Was bleibt nach einem Wechsel des Leaders verbindlich?</a></li>
+              <li><a href="#bedarf-an-koordination">Welche Abläufe brauchen verbindliche Abstimmung?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="uhren-und-kausalitaet" tabindex="-1">Was sagt ein Zeitstempel über Ursache und Wirkung?</h2>
+              <p>Uhren auf verschiedenen Rechnern können voneinander abweichen. Selbst synchronisierte <strong>Wanduhren</strong> (<i lang="en">wall clocks</i>) haben eine verbleibende Unsicherheit. Ein niedrigerer Zeitstempel auf Rechner B kann deshalb neben einem höheren Zeitstempel auf Rechner A stehen, obwohl B eine erst von A gesendete Nachricht verarbeitet hat.</p>
+              <p>Die <strong>kausale Reihenfolge</strong> (<i lang="en">causal order</i>) ergibt sich aus bekannten Beziehungen zwischen Ereignissen. Im selben Prozess gilt die beobachtete Abfolge. Das Senden einer Nachricht liegt vor ihrem Empfang. Solche Beziehungen setzen sich über mehrere Schritte fort und heißen <i lang="en">happened-before</i>. Wo eine solche Kette fehlt, können Ereignisse unabhängig sein. Eine Sortierung nach Wandzeit allein belegt die Beziehung nicht. <a href="https://lamport.azurewebsites.net/pubs/time-clocks.pdf">Lamport zu Zeit und Ereignisreihenfolge</a></p>
+              <p>Für die Diagnose können Anfragenkennungen und Laufzeitspuren zeigen, welche Schritte tatsächlich zusammengehören. Die Einheit zum Betrieb erklärt den Einsatz von <a href="../softwarequalitaet-und-betrieb/beobachtbarkeit.html#logs-metriken-traces">Logs und Traces</a>.</p>
+            </section>
+            <section>
+              <h2 id="leader-und-quorum" tabindex="-1">Wer darf eine Entscheidung bestätigen?</h2>
+              <p>Bei einer <strong>Leader-Wahl</strong> (<i lang="en">leader election</i>) bestimmen die Knoten für eine Amtsperiode einen Koordinator. Er kann Vorschläge ordnen und die Abstimmung steuern. Bleibt seine Antwort aus, können andere Knoten eine Wahl beginnen. Das Ausbleiben zeigt zunächst nur, dass sie den bisherigen Leader nicht rechtzeitig erreichen.</p>
+              <p>Ein <strong>Quorum</strong> ist eine Gruppe von Knoten, deren Stimmen oder Bestätigungen nach dem Verfahren für eine Operation ausreichen. Bei fünf Knoten bilden drei eine Mehrheit. Zwei solche Mehrheiten haben mindestens einen Knoten gemeinsam. Die Überlappung ermöglicht es, bekannte Entscheidungen über Gruppen hinweg zu berücksichtigen. Verbindlich wird dies durch Regeln darüber, was ein Knoten wann bestätigen darf. <a href="https://raft.github.io/raft.pdf">Ongaro und Ousterhout zu Leader-Wahl und Mehrheiten in Raft</a></p>
+            </section>
+            <section>
+              <h2 id="konsens" tabindex="-1">Was bleibt nach einem Wechsel des Leaders verbindlich?</h2>
+              <p><strong>Konsens</strong> (<i lang="en">consensus</i>) gibt Knoten eine gemeinsame Entscheidung, auch wenn einzelne Nachrichten fehlen und einige Rechner ausfallen. Beim Replizieren einer Folge von Änderungen einigen sich die Knoten darauf, welcher Eintrag an welcher Position steht. Eine bestätigte Entscheidung muss auch nach einem Leader-Wechsel gelten.</p>
+              <p>In einem Mehrheitsverfahren wie Raft können bei einer Trennung in drei und zwei Knoten die zwei allein keine neuen Einträge verbindlich bestätigen. Die Seite mit drei Knoten kann unter den Bedingungen des Protokolls einen Leader wählen und weiterarbeiten. Das Verfahren schützt die gemeinsame Reihenfolge. Wie schnell es vorankommt, hängt davon ab, welche Knoten einander zuverlässig erreichen.</p>
+            </section>
+            <section>
+              <h2 id="bedarf-an-koordination" tabindex="-1">Welche Abläufe brauchen verbindliche Abstimmung?</h2>
+              <p>Frage, ob zwei unabhängig erlaubte Aktionen gemeinsam eine Fachregel verletzen könnten. Wenn zwei Rechner sich denselben einmalig zu vergebenen Auftrag zuschreiben können, braucht die Vergabe eine verbindliche Entscheidung, etwa durch eine zuständige Datenbank, die konkurrierende Zuweisungen atomar prüft. Ein verteilter Dienst kann dafür Konsens einsetzen.</p>
+              <p>Statistiken zu voneinander unabhängigen Ereignissen lassen sich dagegen lokal berechnen und später zusammenführen, sofern veraltete Teilergebnisse vorübergehend genügen. Koordiniere die Vorgänge, die dieselbe unverzichtbare Regel berühren. Für das Ergebnis nach einem Ausfall ist außerdem wichtig, wann der Aufrufer eine Entscheidung als bestätigt behandeln darf.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Kausalität folgt aus Ereignisbeziehungen und Nachrichtenaustausch. Wandzeiten allein können täuschen.</li>
+                <li>Leader, Quoren und Protokollregeln bestimmen gemeinsam, wann Entscheidungen bestätigt werden.</li>
+                <li>Verbindliche Abstimmung lohnt sich dort, wo unabhängige Aktionen eine gemeinsame Regel verletzen könnten.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Fünf Rechner verwalten eine exklusive Auftragsvergabe mit Mehrheitsquorum. Durch einen Netzausfall bleiben Gruppen mit zwei und drei erreichbaren Rechnern. Was dürfen die zwei bestätigen und welche Arbeit könnte dort weiterlaufen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Für eine neue verbindliche Vergabe reichen zwei Stimmen nicht. Sonst könnte dieselbe Aufgabe auf beiden Seiten vergeben werden. Unabhängige Arbeiten wie das Sammeln eigener Betriebsstatistiken können weiterlaufen, wenn ihr Ergebnis später zusammengeführt werden darf. Für die Vergabe muss der Aufrufer eine Bestätigung aus einem gültigen Quorum abwarten.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./verteilte-daten-und-konsistenz.html">
+              <span>Vorherige Einheit</span>
+              <strong>Verteilte Daten und Konsistenz</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

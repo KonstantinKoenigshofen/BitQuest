@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie erreichen Daten auf dem Zielrechner die richtige Anwendung?">
+  <title>Transport und Verbindungen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Transport und Verbindungen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 2 von 7</p>
+            <h1>Transport und Verbindungen</h1>
+            <p class="hero-intro">Wie erreichen Daten auf dem Zielrechner die richtige Anwendung?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#ports-und-sockets">Wie gelangen Daten zur richtigen Anwendung?</a></li>
+              <li><a href="#tcp-und-udp">Welche Zusagen machen TCP und UDP?</a></li>
+              <li><a href="#latenz-bandbreite-durchsatz">Warum fühlt sich eine Verbindung trotz hoher Bandbreite langsam an?</a></li>
+              <li><a href="#transport-und-verarbeitung">Was weiß der Client nach einer TCP-Bestätigung?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="ports-und-sockets" tabindex="-1">Wie gelangen Daten zur richtigen Anwendung?</h2>
+              <p>Eine IP-Adresse führt zu einer Schnittstelle. Ein <strong>Port</strong> ist eine Nummer, über die das Betriebssystem Daten innerhalb eines Transportprotokolls dem passenden Endpunkt zuordnet. Die Kombination aus IP-Adresse, Port und Protokoll macht zum Beispiel einen Dienst unter TCP-Port 443 erreichbar. Dieselbe Portnummer kann für UDP gesondert verwendet werden.</p>
+              <p>Ein <strong>Socket</strong> ist der Endpunkt, über den ein Programm sendet oder empfängt. Ein TCP-Server kann auf einem Socket Verbindungen annehmen. Bestehende TCP-Verbindungen unterscheidet das Betriebssystem anhand der lokalen und entfernten IP-Adressen und Ports. Dadurch können viele Clients gleichzeitig denselben Serverport nutzen.</p>
+            </section>
+            <section>
+              <h2 id="tcp-und-udp" tabindex="-1">Welche Zusagen machen TCP und UDP?</h2>
+              <dl>
+                <dt>TCP (<i lang="en">Transmission Control Protocol</i>)</dt>
+                <dd>TCP liefert der empfangenden Anwendung einen geordneten <strong>Bytestrom</strong> (<i lang="en">byte stream</i>). Verlorene Daten werden nach Möglichkeit erneut gesendet. Die Anwendung legt selbst fest, wo eine Nachricht beginnt und endet. Aus zwei Schreibvorgängen können beim Lesen ein gemeinsamer oder mehrere kleinere Blöcke werden. Bricht die Verbindung ab, kann ein Teil der Daten bereits angekommen sein. <a href="https://www.rfc-editor.org/rfc/rfc9293">RFC 9293 zu TCP</a></dd>
+                <dt>UDP (<i lang="en">User Datagram Protocol</i>)</dt>
+                <dd>UDP überträgt einzelne <strong>Datagramme</strong> (<i lang="en">datagrams</i>). Ein empfangenes Datagramm hat eine eigene Grenze. UDP garantiert weder Zustellung noch Reihenfolge und kann Duplikate liefern. Wenn die Anwendung diese Zusagen braucht, muss ein höheres Protokoll sie ergänzen. Bei zeitkritischen Messwerten kann ein neuer Wert nützlicher sein als die spätere Wiederholung eines alten. <a href="https://www.rfc-editor.org/rfc/rfc768">RFC 768 zu UDP</a></dd>
+              </dl>
+            </section>
+            <section>
+              <h2 id="latenz-bandbreite-durchsatz" tabindex="-1">Warum fühlt sich eine Verbindung trotz hoher Bandbreite langsam an?</h2>
+              <ul>
+                <li><strong>Latenz (<i lang="en">latency</i>).</strong> Sie beschreibt die Verzögerung. Die Hin- und Rücklaufzeit (<i lang="en">round-trip time</i>, RTT) erfasst, wie lange eine Nachricht und ihre Rückmeldung unterwegs sind.</li>
+                <li><strong>Bandbreite (<i lang="en">bandwidth</i>).</strong> Sie beschreibt hier die verfügbare Übertragungskapazität einer Verbindung, etwa in Megabit pro Sekunde.</li>
+                <li><strong>Durchsatz (<i lang="en">throughput</i>).</strong> Er misst, wie viele Daten pro Zeit tatsächlich übertragen werden. Definiere bei der Messung, ob du alle übertragenen Daten oder nur Nutzdaten zählst.</li>
+              </ul>
+              <p>Viele kleine aufeinanderfolgende Anfragen können vor allem auf Rückmeldungen warten. Eine höhere Bandbreite verkürzt dieses Warten wenig. Bei großen Übertragungen zählen auch Engpässe, gemeinsam genutzte Kapazität und Wiederholungen nach Paketverlusten.</p>
+            </section>
+            <section>
+              <h2 id="transport-und-verarbeitung" tabindex="-1">Was weiß der Client nach einer TCP-Bestätigung?</h2>
+              <p>Eine TCP-Bestätigung (<i lang="en">acknowledgment</i>, ACK) zeigt, dass die Gegenseite bestimmte Bytes auf der Transportschicht empfangen hat. Die Anwendung am Ziel kann die Bytes noch im Empfangspuffer haben, bei der Verarbeitung scheitern oder vor der Speicherung ausfallen. Ob der fachliche Auftrag abgeschlossen wurde, beantwortet eine ausdrücklich dafür definierte Anwendungsantwort oder Statusabfrage.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>IP-Adresse, Transportprotokoll und Port bestimmen den Weg zum richtigen Endpunkt.</li>
+                <li>TCP bietet einen geordneten Bytestrom. UDP erhält Datagrammgrenzen und lässt Zustellung und Reihenfolge offen.</li>
+                <li>Verzögerung, verfügbare Kapazität und gemessener Durchsatz beantworten verschiedene Fragen.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine Anwendung sendet einen Auftrag per TCP. Die empfangende Seite bestätigt die Bytes, aber es gibt keine fachliche Antwort. Kann der Aufrufer den Auftrag als erledigt anzeigen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Die TCP-Bestätigung belegt den Empfang auf der Transportschicht. Die Anwendung kann den Auftrag noch nicht gelesen haben, ihn gerade verarbeiten oder bereits abgeschlossen haben. Für eine Anzeige als erledigt brauchst du eine Antwort oder eine Statusabfrage, die den fachlichen Abschluss zusagt.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./weg-eines-pakets.html">
+              <span>Vorherige Einheit</span>
+              <strong>Der Weg eines Pakets</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./name-zur-webantwort.html">
+              <span>Nächste Einheit</span>
+              <strong>Vom Namen zur Webantwort</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

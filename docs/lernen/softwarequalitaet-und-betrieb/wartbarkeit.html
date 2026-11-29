@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Woran erkenne ich, ob ein Team eine Anwendung auch später noch sicher ändern kann?">
+  <title>Software wartbar halten · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Software wartbar halten</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 2 von 6</p>
+            <h1>Software wartbar halten</h1>
+            <p class="hero-intro">Woran erkenne ich, ob ein Team eine Anwendung auch später noch sicher ändern kann?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#aenderbarkeit">Woran zeigt sich Wartbarkeit bei einer konkreten Änderung?</a></li>
+              <li><a href="#review">Was sollte eine andere Person im Review nachvollziehen können?</a></li>
+              <li><a href="#technische-schulden">Wann lohnt sich eine Verbesserung der Codebasis?</a></li>
+              <li><a href="#refactoring">Wie verbesserst du die Struktur kontrolliert?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="aenderbarkeit" tabindex="-1">Woran zeigt sich Wartbarkeit bei einer konkreten Änderung?</h2>
+              <p>Wähle eine typische Aufgabe, etwa das Ändern einer Versandregel. Kann eine Person die zuständige Stelle finden, die Auswirkungen auf andere Teile erklären und die Änderung mit passenden Tests absichern? Aussagekräftige Namen, klar abgegrenzte Aufgaben und sichtbare Schnittstellen helfen dabei.</p>
+              <p><strong>Abhängigkeiten</strong> zeigen, welche anderen Teile bei einer Änderung betroffen sein können. Wenn mehrere Module dieselbe Datenstruktur direkt lesen und schreiben, kann schon ein zusätzliches Pflichtfeld viele Änderungen auslösen. Eine klare Schnittstelle und ein eindeutiger Verantwortlicher für die Daten begrenzen den Aufwand. Die Kriterien dafür vertieft die Einheit zu <a href="../softwarearchitektur/modularisierung-und-schnittstellen.html#grenzen-pruefen">tragfähigen Modulgrenzen</a>.</p>
+            </section>
+            <section>
+              <h2 id="review" tabindex="-1">Was sollte eine andere Person im Review nachvollziehen können?</h2>
+              <p>Im <strong>Code-Review</strong> untersucht eine andere Person eine Änderung im Kontext ihrer Aufgabe. Sie prüft beispielsweise, ob sich die Fachregel im Code erkennen lässt, ob die Änderung zu den vorhandenen Schnittstellen passt und ob Randfälle angemessen behandelt werden. Ein kleiner, zusammenhängender Diff erleichtert den Vergleich mit dem bisherigen Verhalten.</p>
+              <ul>
+                <li><strong>Anlass und erwartetes Verhalten.</strong> Verweise auf die Anforderung und beschreibe, was sich aus Sicht der Nutzer ändert.</li>
+                <li><strong>Grund der gewählten Lösung.</strong> Halte Annahmen und besonders wichtige Entscheidungen fest. Für eine langfristig wirksame Entscheidung kann ein <a href="../softwarearchitektur/entscheidungen-und-dokumentation.html#adr">Architecture Decision Record</a> den Grund dauerhaft festhalten.</li>
+                <li><strong>Nachweis und Auswirkungen.</strong> Benenne die geprüften Fälle, das Ergebnis und betroffene Schnittstellen, Daten oder Konfigurationen. Ein kurzer Hinweis auf eine wichtige offene Frage hilft bei der Übergabe.</li>
+              </ul>
+            </section>
+            <section>
+              <h2 id="technische-schulden" tabindex="-1">Wann lohnt sich eine Verbesserung der Codebasis?</h2>
+              <p><strong>Technische Schulden</strong> (<i lang="en">technical debt</i>) machen spätere Arbeit aufwendiger oder riskanter. So kann eine kopierte Regel eine frühe Lieferung erleichtern. Muss das Team sie anschließend regelmäßig an mehreren Stellen ändern, entstehen zusätzlicher Prüfaufwand und Fehlergefahr. Auch Schulden, die erst mit neuen Anforderungen sichtbar werden, lassen sich anhand ihrer Folgen beurteilen.</p>
+              <p>Vergleiche den erwarteten Nutzen mit dem Aufwand der Verbesserung. Häufige Änderungen, wiederkehrende ähnliche Fehler und große Auswirkungen bei einem Fehler sprechen für eine Investition. Wenn sich ein Modul selten ändert und kaum Risiken verursacht, kann eine Überarbeitung warten. Formuliere konkret, was sich danach prüfen lässt, etwa dass eine Regel an einer Stelle gepflegt wird.</p>
+            </section>
+            <section>
+              <h2 id="refactoring" tabindex="-1">Wie verbesserst du die Struktur kontrolliert?</h2>
+              <p>Beim <strong>Refactoring</strong> änderst du den inneren Aufbau und bewahrst das beabsichtigte beobachtbare Verhalten. Sichere zuerst den betroffenen Ablauf ab, zum Beispiel mit Tests für vorhandene Regeln und Randfälle. Teile den Umbau in überprüfbare Schritte auf und lass die Tests dabei wiederholt laufen. Eine separate fachliche Änderung wird leichter erkennbar, wenn der Strukturumbau als eigener Schritt vorliegt.</p>
+              <p>Wähle die Verbesserung, die das konkrete Hindernis beseitigt. Zwei Kopien einer Regel in eine gemeinsam zuständige Stelle zu überführen kann hilfreicher sein als eine Überarbeitung aller Module. Dokumentiere bekannte Fehler gesondert, damit sich beim Refactoring niemand versehentlich auf sie als gewünschtes Verhalten festlegt.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Wartbarkeit zeigt sich bei der Suche nach Zuständigkeiten und bei überprüfbaren Änderungen.</li>
+                <li>Erkläre im Review Verhalten, Gründe, Auswirkungen und Prüfbelege.</li>
+                <li>Priorisiere technische Schulden nach beobachtbarem Änderungsaufwand und Fehlerrisiko.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine Preisregel liegt in drei Modulen und wurde zweimal nur an einer Stelle geändert. Ein anderes Modul ist unübersichtlich, hat aber seit zwei Jahren keine Änderung gebraucht. Wo investierst du zuerst?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Beginne mit der Preisregel. Die früheren Fehler und die wiederholten Änderungen zeigen einen konkreten Nutzen. Sichere das beabsichtigte Verhalten aller Aufrufer mit Tests ab und führe die Regel an einer verantwortlichen Stelle zusammen. Bewerte das selten geänderte Modul erneut, wenn Änderungen anstehen oder seine Risiken sichtbar werden.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./softwarequalitaet-verstehen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Softwarequalität verstehen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+            <a href="./aenderungen-ueberpruefen.html">
+              <span>Nächste Einheit</span>
+              <strong>Änderungen überprüfen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

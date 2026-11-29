@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Woher weiß ich, ob die Anwendung für ihre Nutzer tatsächlich funktioniert?">
+  <title>Software im Betrieb beobachten · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Software im Betrieb beobachten</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 5 von 6</p>
+            <h1>Software im Betrieb beobachten</h1>
+            <p class="hero-intro">Woher weiß ich, ob die Anwendung für ihre Nutzer tatsächlich funktioniert?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#nutzersicht">Woran erkennst du einen funktionierenden Nutzerablauf?</a></li>
+              <li><a href="#betriebsindikatoren">Welche Kennzahlen beschreiben den Betrieb?</a></li>
+              <li><a href="#logs-metriken-traces">Welches Signal hilft bei welcher Frage?</a></li>
+              <li><a href="#alarme">Wann braucht ein Signal menschliches Eingreifen?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="nutzersicht" tabindex="-1">Woran erkennst du einen funktionierenden Nutzerablauf?</h2>
+              <p>Ein laufender Prozess zeigt, dass ein Teil der Anwendung aktiv ist. Ob Nutzer ihre Aufgabe erledigen können, hängt auch von abhängigen Diensten, Daten und Berechtigungen ab. Ein Anmeldeprozess kann laufen, während der Anmeldeablauf wegen einer ausgefallenen Abhängigkeit scheitert. Die Softwarearchitektur-Einheit erklärt, wie <a href="../softwarearchitektur/daten-und-kommunikation.html#teilausfaelle">Teilausfälle</a> entstehen.</p>
+              <p>Miss darum einen vollständigen Ablauf aus Nutzersicht. Ein regelmäßig ausgeführter Prüfablauf (<i lang="en">synthetic check</i>) kann sich etwa mit einem Testkonto anmelden und den erwarteten Inhalt aufrufen. Ergänze ihn um Messungen tatsächlicher Anfragen. Diese zeigen auch Probleme, die nur bestimmte Nutzergruppen, Regionen oder Eingaben treffen.</p>
+            </section>
+            <section>
+              <h2 id="betriebsindikatoren" tabindex="-1">Welche Kennzahlen beschreiben den Betrieb?</h2>
+              <dl>
+                <dt>Verfügbarkeit (<i lang="en">availability</i>)</dt>
+                <dd>Welcher Anteil des festgelegten Zeitraums oder der relevanten Versuche liefert einen nutzbaren Dienst? Du kannst zum Beispiel über einen Monat den Anteil erfolgreicher Anmeldeversuche mit gültigen Zugangsdaten messen.</dd>
+                <dt>Antwortzeit (<i lang="en">latency</i>)</dt>
+                <dd>Wie lange dauert ein Vorgang aus Nutzersicht? Ein 95. Perzentil von zwei Sekunden bedeutet, dass etwa 95 Prozent der berücksichtigten Vorgänge spätestens nach zwei Sekunden abgeschlossen sind. Definiere, welche Vorgänge dazugehören und wie Zeitüberschreitungen separat als Fehler erfasst werden.</dd>
+                <dt>Fehlerrate (<i lang="en">error rate</i>)</dt>
+                <dd>Welcher Anteil der relevanten Vorgänge scheitert? Zähle auch Ausfälle durch Zeitüberschreitungen oder fachlich ungültige Ergebnisse, soweit sie erkennbar sind. Eine korrekt abgelehnte Eingabe kann Teil des erwarteten Verhaltens sein.</dd>
+              </dl>
+              <p>Ein solcher Messwert ist ein Indikator (<i lang="en">service level indicator</i>, SLI). Ein Zielwert über einen konkreten Zeitraum ist ein Betriebsziel (<i lang="en">service level objective</i>, SLO). Ein Beispiel sind mindestens 99,9 Prozent erfolgreiche Anmeldeversuche mit gültigen Zugangsdaten innerhalb von 30 Tagen. Gib bei Prozentangaben immer die Anzahl der Vorgänge und die betrachtete Gruppe an. So kannst du ein vorübergehendes Problem mit wenigen Anfragen von einem breiten Ausfall unterscheiden.</p>
+            </section>
+            <section>
+              <h2 id="logs-metriken-traces" tabindex="-1">Welches Signal hilft bei welcher Frage?</h2>
+              <dl>
+                <dt>Protokolle (<i lang="en">logs</i>)</dt>
+                <dd>Ereignisprotokolle beschreiben einzelne Vorgänge mit ihrem Zeitpunkt und Kontext. Sie beantworten etwa, welche Meldung eine Datenbankabfrage zurückgab.</dd>
+                <dt>Metriken (<i lang="en">metrics</i>)</dt>
+                <dd>Sie fassen Messungen über einen Zeitraum zusammen. Sie zeigen etwa, wann die Fehlerrate anstieg, wie viele Anfragen betroffen waren und ob sich das Verhalten wieder normalisiert.</dd>
+                <dt>Laufzeitspuren (<i lang="en">traces</i>)</dt>
+                <dd>Eine Laufzeitspur verbindet die Schritte einer Anfrage über mehrere Teile des Systems. Sie zeigt, welcher Schritt Zeit beanspruchte oder wo ein Fehler entstand. Werden nur Stichproben aufgezeichnet, können einzelne betroffene Anfragen fehlen.</dd>
+              </dl>
+              <p>Nutze eine Anfragenkennung, um bei Bedarf einen beobachteten Fehler einer Spur und den passenden Protokolleinträgen zuzuordnen. Wähle die erfassten Daten so, dass die Fehlersuche möglich bleibt und vertrauliche Inhalte geschützt sind.</p>
+            </section>
+            <section>
+              <h2 id="alarme" tabindex="-1">Wann braucht ein Signal menschliches Eingreifen?</h2>
+              <p>Ein Alarm sollte eine zeitnahe Entscheidung auslösen. Vereinbare, welche Auswirkung bei welchem Messfenster und welcher Anzahl von Vorgängen ein Eingreifen verlangt. Wenn ein wichtiger Ablauf in mehreren aufeinanderfolgenden Prüfungen scheitert oder die Fehlerrate sein Betriebsziel akut gefährdet, braucht jemand eine klare Information über Umfang, Zuständigkeit und erste Prüf- oder Gegenmaßnahmen.</p>
+              <p>Ein kurzer Anstieg ohne erkennbare Auswirkung kann zunächst in der Verlaufsauswertung untersucht werden. Führe zusammengehörige Meldungen zusammen, damit ein einzelner Vorfall mehrere Teams nicht mit denselben Informationen unterbricht. Prüfe nach Fehlalarmen, welche Bedingung die Auswirkung besser abbildet.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Miss Erfolg, Dauer und Fehler eines konkreten Nutzerablaufs.</li>
+                <li>Metriken zeigen Muster, Logs liefern Ereignisdetails und Traces verfolgen die beteiligten Schritte.</li>
+                <li>Ein Alarm braucht eine zeitnahe Handlung, eine zuständige Person und einen erkennbaren Anlass.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Alle Server melden ihren Prozessstatus als gesund. Gleichzeitig scheitert die Anmeldung mit einem gültigen Testkonto mehrfach, und die Fehlerrate echter Anmeldungen steigt. Welche Meldung ist für die Bereitschaft entscheidend und wie prüfst du die Ursache?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Der Ausfall des Anmeldeablaufs rechtfertigt die Meldung. Prüfablauf und echte Anfragen belegen dieselbe Auswirkung für Nutzer. Prüfe in den Metriken Beginn und Umfang und untersuche anschließend Traces und Logs betroffener Anfragen. Der gesunde Prozessstatus grenzt die Suche ein, erklärt aber den Ablauf noch nicht.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./auslieferung-und-rollback.html">
+              <span>Vorherige Einheit</span>
+              <strong>Software ausliefern und Änderungen zurücknehmen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+            <a href="./stoerungen-bewaeltigen.html">
+              <span>Nächste Einheit</span>
+              <strong>Störungen bewältigen und aus ihnen lernen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wann braucht ein Aufrufer sofort eine Antwort, und wann kann die Arbeit später erledigt werden?">
+  <title>Kommunikation zwischen Diensten · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Kommunikation zwischen Diensten</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 4 von 7</p>
+            <h1>Kommunikation zwischen Diensten</h1>
+            <p class="hero-intro">Wann braucht ein Aufrufer sofort eine Antwort, und wann kann die Arbeit später erledigt werden?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#synchrone-anfrage">Wann muss der Aufrufer auf ein Ergebnis warten?</a></li>
+              <li><a href="#warteschlange">Wann darf die Arbeit später stattfinden?</a></li>
+              <li><a href="#vertrag-und-zustaendigkeit">Was muss zwischen Diensten vereinbart sein?</a></li>
+              <li><a href="#rueckstau">Was passiert, wenn dauerhaft zu viel Arbeit eingeht?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="synchrone-anfrage" tabindex="-1">Wann muss der Aufrufer auf ein Ergebnis warten?</h2>
+              <p>Bei <strong>synchroner Anfrage-Antwort-Kommunikation</strong> (<i lang="en">synchronous request–response</i>) wartet der nächste fachliche Schritt auf das Ergebnis. Eine Anwendung braucht etwa eine Berechtigungsentscheidung, bevor sie einen vertraulichen Bericht anzeigt. Der Dienst kann sofort eine fachliche Entscheidung zurückgeben, sofern er erreichbar ist und rechtzeitig antwortet.</p>
+              <p>Wenn mehrere Dienste nacheinander aufeinander warten, summieren sich ihre Antwortzeiten. Eine ausgefallene Abhängigkeit kann den gesamten Ablauf unterbrechen. Prüfe für jeden Schritt, ob er sofort ein Ergebnis braucht, ob ein vorläufiger Status genügt und wie viel Zeit für die gesamte Anfrage zur Verfügung steht. Die Einheit <a href="../softwarearchitektur/daten-und-kommunikation.html#kommunikationsformen">Daten und Kommunikation</a> vertieft diese Architekturentscheidung.</p>
+            </section>
+            <section>
+              <h2 id="warteschlange" tabindex="-1">Wann darf die Arbeit später stattfinden?</h2>
+              <p><strong>Asynchrone Verarbeitung</strong> (<i lang="en">asynchronous processing</i>) trennt die Annahme der Arbeit von ihrem Abschluss. Eine <strong>Warteschlange</strong> (<i lang="en">queue</i>) hält Aufträge bereit, bis ein verarbeitender Dienst sie abholt. Ein Bericht, der länger rechnet, kann so im Hintergrund erstellt werden.</p>
+              <h3>Ein Bericht wird im Hintergrund erstellt</h3>
+              <ol>
+                <li>Die Anwendung nimmt den Auftrag an, stellt ihn in die Warteschlange und meldet seine Kennung.</li>
+                <li>Ein Dienst entnimmt den Auftrag, verarbeitet ihn und speichert das Ergebnis.</li>
+                <li>Der Aufrufer erfährt den Abschluss über eine Statusabfrage oder eine Benachrichtigung.</li>
+              </ol>
+              <p>Entscheidend ist, was die Annahme bestätigt. Wenn der Vertrag dauerhafte Speicherung zusagt, muss der Auftrag vor der Bestätigung ausreichend gesichert sein. Dauer, Bearbeitungserfolg und Zustellung der Rückmeldung bleiben eigene Fragen.</p>
+            </section>
+            <section>
+              <h2 id="vertrag-und-zustaendigkeit" tabindex="-1">Was muss zwischen Diensten vereinbart sein?</h2>
+              <p>Ein <strong>Schnittstellenvertrag</strong> (<i lang="en">interface contract</i>) beschreibt Eingaben, Ergebnis, Fehlerfälle und Zusagen. Gib bei einem Hintergrundauftrag an, welcher Dienst seinen Zustand verwaltet und wie der Aufrufer zwischen ausstehend, abgeschlossen und fehlgeschlagen unterscheidet. Kläre auch, ob Nachrichten mehrfach oder in anderer Reihenfolge eintreffen können und wer darauf reagieren muss.</p>
+              <p>Der Vertrag ermöglicht es, Dienste getrennt zu ändern. Worauf andere Teile sich verlassen dürfen, vertieft die Einheit zu <a href="../softwarearchitektur/modularisierung-und-schnittstellen.html#vertraege">Schnittstellen und ihren Verträgen</a>.</p>
+            </section>
+            <section>
+              <h2 id="rueckstau" tabindex="-1">Was passiert, wenn dauerhaft zu viel Arbeit eingeht?</h2>
+              <p>Eine Warteschlange kann eine kurze Lastspitze puffern. Gehen dauerhaft 120 Aufträge pro Minute ein und werden 100 erledigt, wächst der <strong>Rückstau</strong> (<i lang="en">backlog</i>) um 20 Aufträge pro Minute. Die Wartezeit steigt, und irgendwann können Speichergrenzen oder Fristen erreicht sein.</p>
+              <p>Beobachte die Zahl wartender Aufträge und das Alter des ältesten Auftrags. Passe bei anhaltendem Rückstau die Verarbeitungskapazität an oder begrenze die Annahme neuer Aufträge. Bei <strong>Rückdruck</strong> (<i lang="en">backpressure</i>) drosselt die Annahmestelle oder meldet dem Sender, dass er langsamer senden muss. Lege fest, wie eine Ablehnung kommuniziert wird, damit Nutzer einen echten Auftrag von einem unverbindlichen Versuch unterscheiden können.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Synchrone Schritte hängen von einer rechtzeitigen Antwort ab.</li>
+                <li>Bei asynchroner Arbeit sind Annahme, Verarbeitung und Abschluss getrennte Zustände.</li>
+                <li>Eine Warteschlange verschiebt Arbeit. Ein dauerhafter Rückstau erfordert Kapazität oder eine Begrenzung der Annahme.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein Dienst nimmt 120 Aufträge pro Minute an und verarbeitet 100. Das Team schlägt eine größere Warteschlange vor. Welche Wirkung erwartest du und was prüfst du als Nächstes?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Die größere Warteschlange kann den Zeitpunkt verschieben, an dem Aufträge abgewiesen werden. Solange 20 Aufträge pro Minute hinzukommen, wächst der Rückstau weiter. Prüfe das Alter der Aufträge im Vergleich zur zugesagten Wartezeit. Wenn die Last anhält, musst du mehr verarbeiten oder weniger Arbeit annehmen.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./name-zur-webantwort.html">
+              <span>Vorherige Einheit</span>
+              <strong>Vom Namen zur Webantwort</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./teilausfaelle-und-wiederholungen.html">
+              <span>Nächste Einheit</span>
+              <strong>Teilausfälle und sichere Wiederholungen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

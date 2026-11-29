@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie viel Vertrauen kann ich vor einer Veröffentlichung in eine Änderung haben?">
+  <title>Änderungen überprüfen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="./index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Softwarequalität und Betrieb</a>
+          <span aria-current="page">Änderungen überprüfen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 3 von 6</p>
+            <h1>Änderungen überprüfen</h1>
+            <p class="hero-intro">Wie viel Vertrauen kann ich vor einer Veröffentlichung in eine Änderung haben?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#pruefmethoden">Welche Aussage erlaubt jede Prüfmethode?</a></li>
+              <li><a href="#ki-code">Wie prüfst du KI-generierten Code unabhängig?</a></li>
+              <li><a href="#freigabe">Wie viel Prüfung braucht die konkrete Freigabe?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="pruefmethoden" tabindex="-1">Welche Aussage erlaubt jede Prüfmethode?</h2>
+              <dl>
+                <dt>Review</dt>
+                <dd>Menschen können Anforderung, Entwurf und Auswirkungen prüfen. Ein Review kann etwa eine übersehene Fachregel erklären. Ob die Software sich unter realen Bedingungen so verhält, bleibt damit allein offen.</dd>
+                <dt>Statische Analyse (<i lang="en">static analysis</i>)</dt>
+                <dd>Ein Werkzeug untersucht den Code ohne die Anwendung auszuführen. Je nach Sprache und Regeln findet es Typfehler, unerreichbaren Code oder bestimmte problematische Muster. Die fachliche Bedeutung einer gültigen Berechnung muss an der Anforderung geprüft werden.</dd>
+                <dt>Automatisierte Tests (<i lang="en">automated tests</i>)</dt>
+                <dd>Tests prüfen erwartetes Verhalten für konkrete Eingaben und Bedingungen wiederholbar. Ein Modultest isoliert eine Regel. Ein Integrationstest prüft ein Zusammenspiel, etwa mit einer Datenbank. Ein Ende-zu-Ende-Test prüft einen Nutzerablauf durch mehrere Teile. Ein erfolgreicher Lauf belegt die geprüften Fälle und die dabei verwendete Umgebung.</dd>
+                <dt>Manuelle Erprobung</dt>
+                <dd>Du kannst feste Prüfschritte ausführen oder deinen nächsten Schritt anhand von Beobachtungen wählen (<i lang="en">exploratory testing</i>). So erkennst du zum Beispiel missverständliche Rückmeldungen oder unerwartete Kombinationen. Für wiederholte Freigaben lohnt es sich, wichtige gefundene Fehler zusätzlich durch automatisierte Tests abzudecken.</dd>
+              </dl>
+            </section>
+            <section>
+              <h2 id="ki-code" tabindex="-1">Wie prüfst du KI-generierten Code unabhängig?</h2>
+              <p>Leite die erwarteten Ergebnisse aus der bestätigten Fachanforderung ab. Nutze Fachregeln, vorhandene Verträge und Beispiele aus der Praxis. Wenn derselbe Vorschlag Code und Tests liefert, können beide dieselbe falsche Annahme enthalten. Prüfe daher auch, ob die Testdaten aussagekräftig sind und ob die erwarteten Ergebnisse stimmen.</p>
+              <p>Bei „Rabatt ab 100 Euro“ erwartest du für 99,99 Euro keinen Rabatt und für 100,00 sowie 100,01 Euro Rabatt. Prüfe, ob der Test für genau 100 Euro eine versehentliche Änderung von „größer oder gleich“ zu „größer als“ erkennen würde. Lies dann den Diff auf Seiteneffekte, neue Abhängigkeiten und versehentlich entfernte Prüfungen. Ein Aufruf über die normale Anwendungsfunktion zeigt zusätzlich, ob die korrigierte Regel dort tatsächlich zum Einsatz kommt.</p>
+            </section>
+            <section>
+              <h2 id="freigabe" tabindex="-1">Wie viel Prüfung braucht die konkrete Freigabe?</h2>
+              <p>Leite die Prüfungen aus dem Risiko ab. Eine Änderung an einem Hilfetext braucht vor allem einen Blick auf Inhalt und Darstellung. Eine Änderung an einer Berechtigungsprüfung braucht mindestens Fälle für erlaubte und abgelehnte Zugriffe auf dem tatsächlichen Zugriffsweg. Für Regeln bei parallelen Schreibvorgängen ist eine einzelne Ausführung oft wenig aussagekräftig. Wie sich solche Zugriffe unterscheiden, erklärt die Einheit <a href="../datenbanktechnologien/transaktionen-und-nebenlaeufigkeit.html#leseanomalien">Transaktionen und gleichzeitige Zugriffe</a>.</p>
+              <p>Eine Änderung ist bereit, wenn die vereinbarten kritischen Fälle bestanden sind, bekannte Restunsicherheiten vertretbar sind und das Team auf Fehler im Betrieb reagieren kann. Bleibt eine folgenreiche Annahme ungeprüft, hole gezielt den fehlenden Nachweis ein oder verkleinere den Umfang der Freigabe. Ein grüner Prüfstatus ist nur so aussagekräftig wie die darin enthaltenen Prüfungen.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Review, Analyse, Tests und Erprobung geben unterschiedliche Belege.</li>
+                <li>Leite erwartete Ergebnisse aus der Fachanforderung ab und prüfe die Tests unabhängig vom erzeugten Code.</li>
+                <li>Richte den Freigabeaufwand daran aus, was bei einem Fehler passieren kann.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine KI hat die Rabattregel geändert und Tests mitgeliefert. Alle Tests laufen grün. Sie prüfen 99 und 101 Euro. Kannst du die Änderung für „Rabatt ab 100 Euro“ so freigeben?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Bei genau 100 Euro fehlt der entscheidende Beleg. Prüfe anhand der Fachanforderung, dass dort Rabatt gewährt wird, und ergänze diesen Fall. Teste die Regel auch einmal über den normalen Anwendungsablauf. Die bestehenden Tests unterscheiden „ab 100“ und „mehr als 100“ nicht.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./wartbarkeit.html">
+              <span>Vorherige Einheit</span>
+              <strong>Software wartbar halten</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Softwarequalität und Betrieb</strong>
+            </a>
+            <a href="./auslieferung-und-rollback.html">
+              <span>Nächste Einheit</span>
+              <strong>Software ausliefern und Änderungen zurücknehmen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

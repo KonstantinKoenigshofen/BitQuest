@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie gelangen Daten vom eigenen Gerät zu einem entfernten Rechner?">
+  <title>Der Weg eines Pakets · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="./index.html">Netzwerke und verteilte Systeme</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">Netzwerke und verteilte Systeme</a>
+          <span aria-current="page">Der Weg eines Pakets</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 1 von 7</p>
+            <h1>Der Weg eines Pakets</h1>
+            <p class="hero-intro">Wie gelangen Daten vom eigenen Gerät zu einem entfernten Rechner?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#lokales-netz">Wie gelangen Daten zum nächsten Gerät?</a></li>
+              <li><a href="#subnetze">Wie erkennt ein Gerät ein direkt erreichbares Ziel?</a></li>
+              <li><a href="#weiterleitung">Welche Adressen stehen beim ersten Sprung im Paket und im Rahmen?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="lokales-netz" tabindex="-1">Wie gelangen Daten zum nächsten Gerät?</h2>
+              <p>Ein <strong>lokales Netz</strong> (<i lang="en">local area network</i>, LAN) verbindet Geräte in einem begrenzten Bereich, etwa über Ethernet oder WLAN. Ein <strong>IP-Paket</strong> (<i lang="en">IP packet</i>, IP steht für <i lang="en">Internet Protocol</i>) enthält eine Quell- und Zieladresse sowie Nutzdaten. Für die Übertragung im lokalen Ethernet steckt das Paket in einem <strong>Rahmen</strong> (<i lang="en">frame</i>). Dessen Ziel ist die lokale Hardwareadresse (<i lang="en">MAC address</i>) des nächsten Geräts.</p>
+              <p>Ein <strong>Switch</strong> verbindet Anschlüsse innerhalb eines lokalen Netzes und leitet Ethernet-Rahmen anhand ihrer MAC-Adressen weiter. Ein <strong>Router</strong> verbindet IP-Netze und entscheidet anhand der Ziel-IP, wohin er ein Paket weitergibt. An jedem Router kann das Paket für die nächste Verbindung einen neuen Rahmen mit neuen lokalen Adressen bekommen.</p>
+            </section>
+            <section>
+              <h2 id="subnetze" tabindex="-1">Wie erkennt ein Gerät ein direkt erreichbares Ziel?</h2>
+              <p>Eine <strong>IP-Adresse</strong> bezeichnet eine Schnittstelle im IP-Netz. Ein <strong>Subnetz</strong> (<i lang="en">subnet</i>) ist ein Adressbereich mit einem gemeinsamen Präfix. In <code>192.168.10.34/24</code> bedeutet <code>/24</code>, dass die ersten 24 Bits das Netz bezeichnen. Hier sind das die ersten drei Zahlenblöcke. <code>192.168.10.90</code> liegt im selben direkt angebundenen Netz, <code>192.168.20.7</code> außerhalb.</p>
+              <p>Das Gerät sucht in seiner Routingtabelle nach dem spezifischsten passenden Präfix. Bei einem direkt angeschlossenen Netz ist das Ziel selbst der nächste Empfänger. Für IPv4 kann das Gerät per Adressauflösung (<i lang="en">Address Resolution Protocol</i>, ARP) dessen lokale Hardwareadresse ermitteln. IPv6 verwendet dafür <i lang="en">Neighbor Discovery</i>. Wenn das Ziel außerhalb liegt, führt eine passende Route zum nächsten Router. Fehlt eine spezifischere Route, greift das <strong>Standardgateway</strong> (<i lang="en">default gateway</i>), sofern eines eingerichtet ist. <a href="https://www.rfc-editor.org/rfc/rfc4861#section-5.2">RFC 4861 zur Wahl des nächsten Schritts bei IPv6</a></p>
+            </section>
+            <section>
+              <h2 id="weiterleitung" tabindex="-1">Welche Adressen stehen beim ersten Sprung im Paket und im Rahmen?</h2>
+              <h3>Ein Paket an ein anderes Subnetz</h3>
+              <ol>
+                <li>Das Gerät <code>192.168.10.34/24</code> will <code>192.168.20.7</code> erreichen. Seine Standardroute führt über <code>192.168.10.1</code>.</li>
+                <li>Es sendet einen Ethernet-Rahmen an die MAC-Adresse dieses Gateways. Die Ziel-IP im enthaltenen Paket lautet weiterhin <code>192.168.20.7</code>.</li>
+                <li>Der Router wählt anhand seiner eigenen Routingtabelle den nächsten Schritt. Weitere Router wiederholen diese Entscheidung, bis das Zielnetz erreicht ist oder eine Weiterleitung scheitert.</li>
+              </ol>
+              <p><strong>Routing</strong> bestimmt, welcher nächste Schritt zur Zieladresse passt. Selbst mit einer Route können Pakete verloren gehen, etwa wenn ein Anschluss ausfällt oder ein Gerät überlastet ist. Für die Fehlersuche lohnt es sich, zuerst den lokalen Anschluss und den nächsten Router zu prüfen. Danach lässt sich untersuchen, ob der weitere Weg und der Dienst am Ziel funktionieren. <a href="https://www.rfc-editor.org/rfc/rfc1812">RFC 1812 zur IPv4-Weiterleitung</a></p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Der Switch leitet lokale Rahmen weiter. Der Router verbindet IP-Netze.</li>
+                <li>Eine direkt angeschlossene Route führt zum Ziel selbst. Die Standardroute ist der Rückfall für Ziele ohne spezifischeren Eintrag.</li>
+                <li>Die lokale Zieladresse benennt den nächsten Empfänger. Das IP-Paket benennt das entfernte Ziel.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein Rechner hat die Adresse 192.168.10.34/24 und das Gateway 192.168.10.1. Wie unterscheiden sich die ersten Schritte zu 192.168.10.90 und zu 192.168.20.7, wenn es keine weitere Route gibt?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Für 192.168.10.90 löst der Rechner die lokale Hardwareadresse des Ziels auf und sendet direkt dorthin. Für 192.168.20.7 verwendet er die Hardwareadresse des Gateways. Das Gateway übernimmt die Weiterleitung. In beiden Fällen steht die jeweilige Ziel-IP im IP-Paket.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>Netzwerke und verteilte Systeme</strong>
+            </a>
+            <a href="./transport-und-verbindungen.html">
+              <span>Nächste Einheit</span>
+              <strong>Transport und Verbindungen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<div id="bq-quality" lang="de">
+  <style>
+    #bq-quality {
+      --paper: light-dark(#faf9f5, #20231f);
+      --ink: light-dark(#232b26, #f0f2e9);
+      --subtle: light-dark(#515e55, #c5cdc2);
+      --line: light-dark(#d9dfd5, #465047);
+      --action: light-dark(#175b47, #a2dabe);
+      color: var(--ink); background: var(--paper);
+      border: 1px solid var(--line); border-radius: 14px;
+      font: 400 15px/1.55 "Segoe UI", system-ui, sans-serif;
+      padding: clamp(16px, 4%, 30px); overflow-wrap: anywhere;
+    }
+    #bq-quality [hidden] {display:none!important}
+    #bq-quality .brand {display:flex; gap:10px; align-items:baseline; color:var(--subtle); padding-bottom:12px; border-bottom:1px solid var(--line)}
+    #bq-quality .brand strong {font-size:17px; color:var(--action)}
+    #bq-quality h2 {font:600 clamp(22px, 4vw, 30px)/1.2 "Segoe UI",system-ui,sans-serif; margin:17px 0 9px; letter-spacing:-.025em}
+    #bq-quality h3 {font:600 17px/1.35 "Segoe UI",system-ui,sans-serif; margin:0}
+    #bq-quality p {margin:0; max-width:64ch}
+    #bq-quality .groups {display:grid; grid-template-columns:repeat(auto-fit, minmax(min(180px, 100%), 1fr)); gap:22px; margin-top:22px}
+    #bq-quality .group {display:flex; flex-direction:column; align-items:stretch; gap:3px}
+    #bq-quality .group h3 {margin:0 0 5px; padding-bottom:7px; border-bottom:1px solid var(--line)}
+    #bq-quality button {font:inherit; text-align:left; cursor:pointer; color:var(--action); background:none; border:0; padding:8px 0; min-height:44px}
+    #bq-quality button:hover {text-decoration:underline}
+    #bq-quality .group button {display:flex; justify-content:space-between; align-items:baseline; gap:8px}
+    #bq-quality .back {display:block; margin-top:6px}
+    #bq-quality .back + h2 {margin-top:4px}
+    #bq-quality .question {color:var(--subtle); margin-bottom:16px}
+    #bq-quality .exercise {margin-top:18px; padding:14px 0 0; border-top:1px solid var(--line)}
+    #bq-quality .exercise h3 {margin-bottom:5px}
+    #bq-quality summary {cursor:pointer; color:var(--action); font-weight:600; padding:10px 0; min-height:44px; box-sizing:border-box}
+  </style>
+  <div class="brand"><strong>BitQuest</strong><span aria-hidden="true">/</span><span>Lernbereiche</span></div>
+  <section id="bq-index" aria-label="Themenübersicht">
+    <h2>Softwarequalität, Testing und Debugging</h2>
+    <p>Was soll die Software tun? Wie prüfst du das? Und wie findest du heraus, warum sie sich anders verhält?</p>
+    <div class="groups">
+      <div class="group">
+        <h3>Verhalten festlegen</h3>
+        <button type="button" data-lesson="anforderungen">Anforderungen klären <span aria-hidden="true">→</span></button>
+        <button type="button" data-lesson="testfaelle">Testfälle entwerfen <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="group">
+        <h3>Verhalten prüfen</h3>
+        <button type="button" data-lesson="testebene">Testebene wählen <span aria-hidden="true">→</span></button>
+        <button type="button" data-lesson="aussage">Testergebnisse lesen <span aria-hidden="true">→</span></button>
+      </div>
+      <div class="group">
+        <h3>Fehler beheben</h3>
+        <button type="button" data-lesson="debugging">Ursachen eingrenzen <span aria-hidden="true">→</span></button>
+        <button type="button" data-lesson="review">Änderungen prüfen <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <section id="bq-detail" aria-labelledby="bq-title" hidden>
+    <button type="button" id="bq-back" class="back">← Themenübersicht</button>
+    <h2 id="bq-title"></h2>
+    <p class="question" id="bq-question"></p>
+    <p id="bq-concept"></p>
+    <div class="exercise">
+      <h3>Selbst prüfen</h3>
+      <p id="bq-task"></p>
+      <details id="bq-answer"><summary>Begründung ansehen</summary><p id="bq-reason"></p></details>
+    </div>
+  </section>
+</div>
+<script>
+(() => {
+  const root = document.getElementById('bq-quality');
+  const find = selector => root.querySelector(selector);
+  const lessons = {
+    anforderungen: ['Anforderungen klären','Woran erkennst du, dass eine Anforderung erfüllt ist?',
+      'Ein Akzeptanzkriterium verbindet eine Ausgangslage mit einer Handlung und einem beobachtbaren Ergebnis. Dadurch lassen sich unterschiedliche Erwartungen schon vor der Umsetzung besprechen.',
+      'Im Auftrag steht „Lernfortschritt speichern“. Welche Frage entscheidet darüber, ob der Browser als Speicherort ausreicht?',
+      'Soll der Fortschritt auch auf einem zweiten Gerät verfügbar sein? Beide Antworten passen zum Wort „speichern“, führen aber zu unterschiedlichen Anforderungen an die Lösung.'],
+    testfaelle: ['Testfälle entwerfen','Welche Eingaben würden eine falsch umgesetzte Regel sichtbar machen?',
+      'Bei der Grenzwertanalyse prüfst du die Stelle, an der sich das erwartete Verhalten ändert. Für ganze Zahlen sind der Grenzwert selbst und seine direkten Nachbarn besonders aufschlussreich.',
+      'Erlaubt sind ganze Zahlen bis einschließlich 100. Ein Test akzeptiert 50, ein anderer weist 101 zurück. Mit welcher einzelnen Eingabe entdeckst du, ob „einschließlich“ richtig umgesetzt wurde?',
+      'Teste 100 und erwarte, dass der Wert angenommen wird. Die Regeln „kleiner als 100“ und „kleiner oder gleich 100“ liefern für 50 und 101 jeweils dasselbe Ergebnis. Erst bei 100 unterscheiden sie sich.'],
+    testebene: ['Testebene wählen','Welche Teile der Software müssen an einem Test beteiligt sein?',
+      'Ein Unit-Test prüft eine abgegrenzte Regel. Ein Integrationstest prüft das Zusammenspiel mehrerer Teile. Ein Ende-zu-Ende-Test führt einen Nutzerablauf durch das System aus. Wähle die kleinste Ebene, auf der der vermutete Fehler auftreten kann.',
+      'Du willst prüfen, ob die echte Datenbank einen zweiten Eintrag mit derselben Kennung zurückweist. Was muss im Test beteiligt sein?',
+      'Eine Datenbank mit demselben Schema und demselben relevanten Verhalten wie im Betrieb. Eine nachgebaute Datenbankantwort kann den Anwendungscode prüfen, würde aber einen fehlenden Eindeutigkeitszwang im Schema verdecken.'],
+    aussage: ['Testergebnisse lesen','Was verrät ein bestandener Test über die Software?',
+      'Ein bestandener Test bestätigt die Erwartungen, die er tatsächlich prüft. Lies deshalb sowohl seine Eingaben als auch die Aussage, die das Ergebnis erfüllen muss.',
+      'Ein Test schickt eine Speicheranfrage und prüft den HTTP-Status 200. Könnte er bestehen, obwohl anschließend kein Eintrag vorhanden ist?',
+      'Ja. Der Test beobachtet nur die Antwort der Schnittstelle. Ein anschließender unabhängiger Lesezugriff kann prüfen, ob der erwartete Eintrag tatsächlich abrufbar ist.'],
+    debugging: ['Ursachen eingrenzen','Welche Beobachtung trennt zwei plausible Erklärungen?',
+      'Reproduziere das Symptom und verfolge die betroffenen Daten über die Systemgrenzen. Suche die erste Stelle, an der der beobachtete Wert von deiner Erwartung abweicht.',
+      'Ein gespeicherter Name erscheint falsch. Du vermutest den Fehler entweder in der Serverantwort oder bei der Darstellung im Browser. Was prüfst du zuerst?',
+      'Vergleiche den Namen in der Netzwerkantwort mit dem angezeigten Namen. Ist die Antwort richtig, untersuchst du die Verarbeitung im Browser. Ist sie bereits falsch, verfolgst du den Wert auf der Serverseite weiter.'],
+    review: ['Änderungen prüfen','Woran erkennst du, dass eine Korrektur genau den gemeldeten Fehler behebt?',
+      'Ein Regressionstest hält das erwartete Verhalten fest. Für eine Fehlerkorrektur ist er besonders aussagekräftig, wenn er den beobachteten Fehler im alten Stand zuverlässig aufdeckt und nach der Änderung besteht.',
+      'Sol liefert eine Korrektur und einen passenden neuen Test. Der Test besteht. Was kannst du mit dem vorherigen Code zusätzlich überprüfen?',
+      'Führe denselben Test gegen den Stand vor der Korrektur aus. Prüfe dabei auch den Grund des Fehlschlags. Eine fehlende Testabhängigkeit wäre kein Beleg dafür, dass der Test den gemeldeten Fehler erkennt.']
+  };
+  const index = find('#bq-index'), detail = find('#bq-detail');
+  const back = find('#bq-back'), answer = find('#bq-answer');
+  let active = null;
+  function show(key, expanded) {
+    active = Object.hasOwn(lessons, key) ? key : null;
+    index.hidden = Boolean(active);
+    detail.hidden = !active;
+    if (active) {
+      const fields = ['#bq-title','#bq-question','#bq-concept','#bq-task','#bq-reason'];
+      fields.forEach((id, i) => {find(id).textContent = lessons[active][i];});
+    }
+    answer.open = Boolean(active && expanded);
+  }
+  function save() {
+    const host = window.openai;
+    if (host && typeof host.setWidgetState === 'function') {
+      host.setWidgetState({modelContent:{lektion:active ? lessons[active][0] : null},privateContent:{active,expanded:answer.open}}).catch(() => {});
+    }
+  }
+  function restore(snapshot) {
+    const view = snapshot?.privateContent;
+    show(view?.active, view?.expanded);
+  }
+  root.querySelectorAll('[data-lesson]').forEach(button => button.addEventListener('click', () => {
+    show(button.dataset.lesson, false);
+    back.focus();
+    save();
+  }));
+  back.addEventListener('click', () => {
+    const key = active;
+    show(null, false);
+    find('[data-lesson="' + key + '"]').focus();
+    save();
+  });
+  answer.querySelector('summary').addEventListener('click', () => setTimeout(save, 0));
+  window.addEventListener('openai:set_globals', event => {
+    const globals = event.detail?.globals;
+    if (globals && 'widgetState' in globals) restore(globals.widgetState);
+  });
+  restore(window.openai?.widgetState);
+})();
+</script>
