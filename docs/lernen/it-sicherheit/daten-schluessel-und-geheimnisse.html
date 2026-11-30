@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Welche Schutzmaßnahme passt zu welchem Zweck?">
+  <title>Daten, Schlüssel und Geheimnisse · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Daten, Schlüssel und Geheimnisse</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 4 von 7</p>
+            <h1>Daten, Schlüssel und Geheimnisse</h1>
+            <p class="hero-intro">Welche Schutzmaßnahme passt zu welchem Zweck?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#kryptografische-verfahren">Welche Zusagen geben Verschlüsselung, Hashes und Signaturen?</a></li>
+              <li><a href="#transport-und-speicherung">Wo müssen die Daten geschützt sein?</a></li>
+              <li><a href="#passwoerter">Warum braucht die Passwortspeicherung ein eigenes Verfahren?</a></li>
+              <li><a href="#geheimnisse">Wie verwaltest du API-Schlüssel und andere Zugangsdaten?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="kryptografische-verfahren" tabindex="-1">Welche Zusagen geben Verschlüsselung, Hashes und Signaturen?</h2>
+              <dl>
+                <dt>Verschlüsselung (<i lang="en">encryption</i>)</dt>
+                <dd>Sie schützt die Vertraulichkeit. Nur wer den erforderlichen Schlüssel hat, soll den Klartext lesen können. Ein Verfahren mit integrierter Authentifizierung kann zusätzlich Veränderungen erkennen. Berechtigte Anwendungen können die Daten weiterhin entschlüsseln. Ihr Zugriff und der Schlüssel brauchen eigenen Schutz.</dd>
+                <dt>Hashing</dt>
+                <dd>Eine kryptografische Hashfunktion berechnet aus Daten einen Prüfwert fester Länge. Gegen einen vertrauenswürdigen Referenzwert lässt sich prüfen, ob ein Inhalt verändert wurde. Wenn jemand Datei und Referenz verändern kann, hilft ein ungeschützter Hash allein wenig. Hashing hält Inhalte mit wenigen plausiblen Werten auch nicht geheim.</dd>
+                <dt>Digitale Signatur (<i lang="en">digital signature</i>)</dt>
+                <dd>Der Aussteller signiert mit seinem privaten Schlüssel. Wer dem zugehörigen öffentlichen Schlüssel vertraut, kann Herkunft und Integrität des signierten Inhalts prüfen. Ein offengelegter privater Schlüssel gefährdet diese Zusage. Vertrauliche Inhalte brauchen zusätzlich einen Schutz vor dem Lesen. <a href="https://csrc.nist.gov/pubs/fips/186-5/final">NIST FIPS 186-5 zu digitalen Signaturen</a></dd>
+              </dl>
+            </section>
+            <section>
+              <h2 id="transport-und-speicherung" tabindex="-1">Wo müssen die Daten geschützt sein?</h2>
+              <p>Bei der Übertragung (<i lang="en">data in transit</i>) schützt beispielsweise TLS den Kanal und prüft bei korrekter Einrichtung die Identität der Gegenstelle. Der Schutz endet dort, wo die Daten entschlüsselt und verarbeitet werden. Die Einheit <a href="../netzwerke-und-verteilte-systeme/name-zur-webantwort.html#dns-verbindung-tls">Vom Namen zur Webantwort</a> erklärt den Aufbau dieses Kanals.</p>
+              <p>Bei der Speicherung (<i lang="en">data at rest</i>) kann Verschlüsselung etwa verhindern, dass eine kopierte Sicherung ohne Schlüssel lesbar ist. Prüfe, welche Anwendungen entschlüsseln dürfen und ob der Schlüssel getrennt geschützt ist. Berücksichtige, ob dieselben Informationen in Exporten, Protokollen oder Sicherungen auftauchen. Lege fest, welche Daten für den Zweck nötig sind, wer sie braucht und wann Kopien gelöscht oder nach ihrem Aufbewahrungszeitraum entfernt werden. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html#minimize-the-storage-of-sensitive-information">OWASP zu Datenminimierung und kryptografischer Speicherung</a></p>
+            </section>
+            <section>
+              <h2 id="passwoerter" tabindex="-1">Warum braucht die Passwortspeicherung ein eigenes Verfahren?</h2>
+              <p>Zur Anmeldung genügt es, ein eingegebenes Passwort überprüfen zu können. Speichere dafür einen Prüfwert mit einer Passwort-Hashfunktion wie Argon2id und einem individuellen zufälligen <i lang="en">salt</i>. Der Salt ist ein Zusatzwert, der mit gespeichert werden darf. Er sorgt dafür, dass dasselbe Passwort bei verschiedenen Konten unterschiedliche Prüfwerte ergibt.</p>
+              <p>Eine dafür ausgelegte langsame und speicherintensive Funktion verteuert das Durchprobieren von Passwörtern, wenn die gespeicherten Prüfwerte bekannt werden. Verwende eine gepflegte Bibliothek und passende Kostenparameter. Schwache oder bereits bekannte Passwörter bleiben ein Risiko. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html">OWASP-Leitfaden zur Passwortspeicherung</a></p>
+            </section>
+            <section>
+              <h2 id="geheimnisse" tabindex="-1">Wie verwaltest du API-Schlüssel und andere Zugangsdaten?</h2>
+              <ol>
+                <li><strong>Erzeugen.</strong> Vergib einen eigenen Schlüssel mit begrenztem Zweck, minimalen Rechten und wenn möglich kurzer Gültigkeit. Halte fest, welcher Dienst und welche Person für ihn zuständig sind.</li>
+                <li><strong>Speichern und verwenden.</strong> Hinterlege ihn in einem geschützten Geheimnisspeicher (<i lang="en">secret store</i>). Der berechtigte Dienst bezieht ihn bei Bedarf. Achte darauf, dass Quellcode, Build-Ausgaben und Logs keine Kopie erhalten.</li>
+                <li><strong>Rotieren.</strong> Bei einer planmäßigen Rotation erhält der Dienst einen Ersatz. Prüfe, ob er mit dem neuen Schlüssel arbeitet, und deaktiviere den alten danach.</li>
+                <li><strong>Widerrufen.</strong> Ein überflüssiger oder möglicherweise offengelegter Schlüssel muss beim ausstellenden Dienst ungültig werden. Prüfe, ob er dort tatsächlich gesperrt ist, und kläre, was bei seiner bisherigen Nutzung verändert worden sein könnte.</li>
+              </ol>
+              <p>Ein Geheimnisspeicher begrenzt, wer einen Wert abrufen kann. Wenn eine berechtigte Anwendung kompromittiert wird, sind kurze Laufzeiten, getrennte Berechtigungen und nachvollziehbare Zugriffe weiterhin wichtig. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html#27-secret-lifecycle">OWASP zum Lebenszyklus von Geheimnissen</a></p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Wähle das Verfahren nach dem Schutzziel. Schlüssel und Referenzwerte brauchen eigenen Schutz.</li>
+                <li>Passwortprüfwerte brauchen eine eigens dafür ausgelegte Hashfunktion mit individuellen Salts.</li>
+                <li>Speichere wenig und plane bei Zugangsdaten Erzeugung, Einsatz, Rotation und Widerruf.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein Team verschlüsselt seine Datensicherung. Der Entschlüsselungsschlüssel liegt im selben exportierten Paket. Die Sicherung enthält außerdem längst entbehrliche Kundendaten. Was würdest du ändern?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Schütze den Schlüssel getrennt und lass nur berechtigte Wiederherstellungsvorgänge darauf zugreifen. Andernfalls wird mit der Sicherung auch die Möglichkeit zum Lesen kopiert. Lege fest, welche Daten überhaupt noch in die Sicherung gehören und wann ältere Sicherungen auslaufen. Teste danach, ob die berechtigte Wiederherstellung mit dem getrennten Schlüssel funktioniert.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./vertrauensgrenzen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Vertrauensgrenzen in Anwendungen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./sichere-architektur.html">
+              <span>Nächste Einheit</span>
+              <strong>Sichere Architektur und sichere Voreinstellungen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

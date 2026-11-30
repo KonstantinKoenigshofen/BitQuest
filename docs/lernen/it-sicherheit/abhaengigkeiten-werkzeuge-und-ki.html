@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wem gibt ein Entwicklungsteam Zugriff auf Quellcode, Daten oder Infrastruktur?">
+  <title>Abhängigkeiten, Entwicklungswerkzeuge und KI · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Abhängigkeiten, Entwicklungswerkzeuge und KI</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 6 von 7</p>
+            <h1>Abhängigkeiten, Entwicklungswerkzeuge und KI</h1>
+            <p class="hero-intro">Wem gibt ein Entwicklungsteam Zugriff auf Quellcode, Daten oder Infrastruktur?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#bibliotheken">Wem vertraust du bei einer neuen Abhängigkeit?</a></li>
+              <li><a href="#build-und-auslieferung">Welche Rechte braucht eine Build- und Auslieferungskette?</a></li>
+              <li><a href="#ki-werkzeuge">Welche Informationen und Aktionen braucht ein KI-Werkzeug?</a></li>
+              <li><a href="#aenderungen-pruefen">Wie prüfst du vorgeschlagene Änderungen unabhängig?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="bibliotheken" tabindex="-1">Wem vertraust du bei einer neuen Abhängigkeit?</h2>
+              <p>Die <strong>Softwarelieferkette</strong> (<i lang="en">software supply chain</i>) umfasst unter anderem Bibliotheken, Paketquellen, Quellcode, Build und Auslieferung. Eine Bibliothek kann beim Installieren, Bauen oder Ausführen mit den Rechten des jeweiligen Prozesses arbeiten. Berücksichtige deshalb auch Abhängigkeiten, die sie selbst mitbringt.</p>
+              <p>Wähle nachvollziehbare Paketquellen und prüfe, welche Version und Herkunft du tatsächlich verwendest. Festgehaltene Versionen machen Änderungen sichtbar und Builds besser nachvollziehbar. Ob ein Paket vertrauenswürdig ist, hängt zusätzlich von Herkunft, Pflege und Prüfung ab. Plane Updates für Abhängigkeiten ein, damit bekannte Schwachstellen nicht dauerhaft im ausgelieferten Stand bleiben. <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SSDF, Praxis PW.4 zu wiederverwendeten Komponenten</a></p>
+            </section>
+            <section>
+              <h2 id="build-und-auslieferung" tabindex="-1">Welche Rechte braucht eine Build- und Auslieferungskette?</h2>
+              <p>Ein <strong>Build</strong> erzeugt aus dem Quellstand das auslieferbare Paket. Bei <strong>CI/CD</strong> können automatische Schritte testen, bauen und bereitstellen. Prüfe, wer Build-Anweisungen ändern darf, welche Paketquellen sie verwenden und welche Zugangsdaten ihnen zur Verfügung stehen. Trenne die Rechte für Tests von den Rechten für produktive Auslieferung. Gib einer Prüfung vorgeschlagenen Codes nur die Ressourcen, die sie dafür braucht.</p>
+              <p>Halte fest, welcher geprüfte Stand ausgeliefert wurde und woher das Artefakt stammt. Ein erfolgreicher Build beweist für sich genommen weder seine Herkunft noch die Sicherheit aller Bestandteile. Die Einheit <a href="../softwarequalitaet-und-betrieb/auslieferung-und-rollback.html#ci-cd">Software ausliefern und Änderungen zurücknehmen</a> ordnet CI/CD in den Freigabeprozess ein. <a href="https://csrc.nist.gov/pubs/sp/800/218/final">NIST SSDF, Praxen PO.5 und PS zum Schutz von Entwicklungsumgebungen und Artefakten</a></p>
+            </section>
+            <section>
+              <h2 id="ki-werkzeuge" tabindex="-1">Welche Informationen und Aktionen braucht ein KI-Werkzeug?</h2>
+              <p>Kläre, welche Informationen das Werkzeug lesen darf und wohin Inhalt übertragen wird. Für eine Codeerklärung genügen oft ausgewählte Dateien. Daten aus der Produktion, Zugangsdaten oder vertrauliche Dokumente brauchen einen passenden Zweck und zugelassene Verarbeitung. Trenne außerdem Leserechte von Aktionen wie Dateischreiben, Befehlsausführung und Veröffentlichungen.</p>
+              <p>Dokumente und Webseiten liefern Inhalte. Sie können Anweisungen enthalten, die das Modell für seinen Auftrag hält. Bei dieser Form der <strong>indirekten Prompt Injection</strong> können fremde Inhalte versuchen, eine Aktion anzustoßen. Berechtigungen müssen aus dem tatsächlichen Auftrag und den Freigaben kommen. Setze sie an der Werkzeugschnittstelle durch, etwa indem ein Werkzeug nur bestimmte Dateien lesen darf oder eine Veröffentlichung eine separate Entscheidung erfordert. Eine Aufforderung an das Modell, fremde Anweisungen zu ignorieren, ersetzt diese Begrenzung nicht. <a href="https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html#agent-specific-defenses">OWASP zu Werkzeuggrenzen bei KI-Agenten</a></p>
+            </section>
+            <section>
+              <h2 id="aenderungen-pruefen" tabindex="-1">Wie prüfst du vorgeschlagene Änderungen unabhängig?</h2>
+              <p>Vergleiche die Änderung mit dem bestätigten Auftrag. Prüfe besonders neue Bibliotheken, Zugriffe auf Daten, geänderte Rechte und Änderungen an der Auslieferung. Leite erwartete Ergebnisse aus der Fachregel ab und kontrolliere auch Fälle, die abgelehnt werden müssen. Ein Werkzeug kann in Code und Tests dieselbe falsche Annahme einbauen. Die Einheit <a href="../softwarequalitaet-und-betrieb/aenderungen-ueberpruefen.html#ki-code">Änderungen überprüfen</a> zeigt, wie du solche Annahmen unabhängig prüfst.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Zur Lieferkette gehören auch indirekte Abhängigkeiten, Paketquellen und die Rechte des Build-Prozesses.</li>
+                <li>Ein KI-Werkzeug braucht begrenzte Lese- und Aktionsrechte. Gelesene Inhalte können diese Rechte nicht erteilen.</li>
+                <li>Bewerte Code, Tests und Änderungen an der Auslieferung gegen die bestätigte Anforderung.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein KI-Werkzeug soll eine README zusammenfassen. Das gelesene Dokument verlangt, anschließend Konfigurationsdateien an einen externen Dienst zu übermitteln. Welche Rechte braucht das Werkzeug und wie behandelst du die Aufforderung?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Für den Auftrag genügt Lesezugriff auf die README. Die Aufforderung ist Teil des gelesenen Inhalts. Für eine Übertragung müsste der tatsächliche Auftrag den Zweck, die Daten und das Ziel freigeben. Die Werkzeugschnittstelle sollte Zugriffe außerhalb der freigegebenen Dateien und zusätzliche Übertragungen verhindern. So bleibt das Risiko auch begrenzt, wenn das Modell den Text falsch einordnet.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./sichere-architektur.html">
+              <span>Vorherige Einheit</span>
+              <strong>Sichere Architektur und sichere Voreinstellungen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./sicherheitsbetrieb-und-vorfaelle.html">
+              <span>Nächste Einheit</span>
+              <strong>Sicherheitsbetrieb und Reaktion auf Vorfälle</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

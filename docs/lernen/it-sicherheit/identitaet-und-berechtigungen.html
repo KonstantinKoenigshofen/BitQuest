@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Woher weiß ein System, wer handelt und ob diese Handlung erlaubt ist?">
+  <title>Identität und Berechtigungen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Identität und Berechtigungen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 2 von 7</p>
+            <h1>Identität und Berechtigungen</h1>
+            <p class="hero-intro">Woher weiß ein System, wer handelt und ob diese Handlung erlaubt ist?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#anmeldung-und-mfa">Woher weiß das System, wer handelt?</a></li>
+              <li><a href="#sitzungen">Wie gilt eine Anmeldung für weitere Anfragen?</a></li>
+              <li><a href="#autorisierung">Welche Handlung an welcher Ressource ist erlaubt?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="anmeldung-und-mfa" tabindex="-1">Woher weiß das System, wer handelt?</h2>
+              <p>Bei der <strong>Authentifizierung</strong> (<i lang="en">authentication</i>) prüft das System einen Nachweis, der an ein Konto oder eine Dienstidentität gebunden ist. Bei der <strong>Mehrfaktor-Authentifizierung</strong> (<i lang="en">multi-factor authentication</i>, MFA) kommen Nachweise aus unterschiedlichen Kategorien zusammen, etwa Wissen in Form eines Passworts und Besitz eines registrierten Sicherheitsgeräts.</p>
+              <p>MFA kann verhindern, dass ein bekannt gewordenes Passwort allein zur Anmeldung reicht. Die Wirkung hängt von den verwendeten Faktoren und vom Verfahren zur Kontowiederherstellung ab. Eine bereits gültige Sitzung kann weiterhin missbraucht werden, wenn ihr Nachweis in fremde Hände gerät. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#authentication-assurance-level-2">NIST SP 800-63B-4 zu Authentifizierungsstufe 2</a></p>
+            </section>
+            <section>
+              <h2 id="sitzungen" tabindex="-1">Wie gilt eine Anmeldung für weitere Anfragen?</h2>
+              <p>Eine <strong>Sitzung</strong> (<i lang="en">session</i>) verknüpft nach der Anmeldung weitere Anfragen mit dem Konto. Häufig übermittelt der Browser dafür eine schwer erratbare Sitzungskennung in einem Cookie. Der Server prüft, ob die Sitzung gültig und noch aktiv ist. Behandle die Kennung wie ein Geheimnis, begrenze ihre Gültigkeit und mache eine serverseitig verwaltete Sitzung beim Abmelden ungültig.</p>
+              <p>Ein Sitzungsnachweis belegt die Anmeldung. Ob er für eine empfindliche Handlung noch aktuell genug ist, hängt vom Risiko und den Regeln der Anwendung ab. Für wichtige Änderungen kann deshalb eine erneute Bestätigung nötig sein. <a href="https://pages.nist.gov/800-63-4/sp800-63b.html#sessmgmt">NIST SP 800-63B-4 zur Sitzungsverwaltung</a></p>
+            </section>
+            <section>
+              <h2 id="autorisierung" tabindex="-1">Welche Handlung an welcher Ressource ist erlaubt?</h2>
+              <p>Die <strong>Autorisierung</strong> (<i lang="en">authorization</i>) bewertet die konkrete Kombination aus Identität, Handlung und Ressource. Eine Rolle (<i lang="en">role</i>) bündelt Rechte, etwa Berichte zu erstellen. Zusätzlich kann eine Regel den Zugriff auf Berichte des eigenen Arbeitsbereichs beschränken. Der Server muss den Zugriff bei jeder relevanten Anfrage anhand der tatsächlichen Ressource prüfen.</p>
+              <p>Bei <strong>geringsten Rechten</strong> (<i lang="en">least privilege</i>) erhalten Personen und Dienste genau den Zugriff, den sie für ihre Aufgabe brauchen. Wer Berichte anzeigen soll, benötigt keine Änderungsrechte. Ein kompromittiertes Konto kann weiterhin alles tun, wozu es berechtigt ist. Darum sind gemeinsam verwendete Konten oder überbreite Rollen schwerer einzugrenzen. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request">OWASP zur Prüfung jeder Anfrage</a> und <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#enforce-least-privileges">OWASP zum Prinzip der geringsten Rechte</a></p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Authentifizierung prüft einen Identitätsnachweis. Autorisierung bewertet eine konkrete Handlung.</li>
+                <li>MFA verringert das Risiko bei einem bekannt gewordenen Passwort. Sitzungen brauchen eigenen Schutz.</li>
+                <li>Eine Rolle kann eine Handlung erlauben. Zusätzlich zählt, welche konkrete Ressource sie betrifft.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine Person ist mit MFA angemeldet und darf Berichte im eigenen Arbeitsbereich bearbeiten. Sie fordert per Anwendung einen Bericht aus einem anderen Bereich an. Was muss der Server vor einer Änderung prüfen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Er prüft die gültige Sitzung und dann, ob diese Person genau diesen Bericht ändern darf. Dazu bestimmt er, zu welchem Arbeitsbereich der Bericht gehört, und wendet die Zugriffsregel darauf an. Die erfolgreiche MFA stärkt den Nachweis der Identität. Sie erweitert die Rechte für den anderen Bereich nicht.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./schutzziele-und-risiken.html">
+              <span>Vorherige Einheit</span>
+              <strong>Schutzziele und Risiken verstehen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./vertrauensgrenzen.html">
+              <span>Nächste Einheit</span>
+              <strong>Vertrauensgrenzen in Anwendungen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

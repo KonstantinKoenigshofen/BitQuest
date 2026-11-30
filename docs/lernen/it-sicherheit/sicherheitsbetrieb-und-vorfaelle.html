@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie erkennt ein Team einen Vorfall und stellt einen vertrauenswürdigen Zustand wieder her?">
+  <title>Sicherheitsbetrieb und Reaktion auf Vorfälle · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Sicherheitsbetrieb und Reaktion auf Vorfälle</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 7 von 7</p>
+            <h1>Sicherheitsbetrieb und Reaktion auf Vorfälle</h1>
+            <p class="hero-intro">Wie erkennt ein Team einen Vorfall und stellt einen vertrauenswürdigen Zustand wieder her?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#vorbereiten-und-erkennen">Welche Signale helfen, einen Vorfall zu erkennen?</a></li>
+              <li><a href="#eindaemmen">Wie begrenzt du weiteren Schaden?</a></li>
+              <li><a href="#veroeffentlichter-api-schluessel">Warum genügt Löschen bei einem veröffentlichten API-Schlüssel nicht?</a></li>
+              <li><a href="#wiederherstellung">Woran erkennst du einen wieder vertrauenswürdigen Zustand?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="vorbereiten-und-erkennen" tabindex="-1">Welche Signale helfen, einen Vorfall zu erkennen?</h2>
+              <p>Halte fest, welche Komponenten und Versionen du betreibst und wer für Updates zuständig ist. Priorisiere ein Update danach, ob die betroffene Funktion erreichbar ist, wie wichtig die Daten sind und welche Schutzmaßnahmen bereits greifen. Prüfe im Anschluss, ob der neue Stand tatsächlich läuft.</p>
+              <p><strong>Sicherheitsprotokolle</strong> (<i lang="en">security logs</i>) sollten zum Beispiel Änderungen an Rollen, abgelehnte Zugriffe und Zugriffe administrativer Konten nachvollziehbar machen. Halte Zeitpunkt, Art und Ergebnis des Vorgangs sowie eine geeignete Konto- oder Anfragenkennung fest. Schütze die Protokolle und lasse Passwörter, Schlüssel und Sitzungsnachweise weg. Lege für Alarme fest, welche Beobachtung ein Eingreifen verlangt, wer reagiert und welchen ersten Schritt das Team prüft. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html">OWASP-Leitfaden zum Sicherheitslogging</a></p>
+            </section>
+            <section>
+              <h2 id="eindaemmen" tabindex="-1">Wie begrenzt du weiteren Schaden?</h2>
+              <p>Bei einem <strong>Sicherheitsvorfall</strong> (<i lang="en">security incident</i>) schätzt du zunächst ab, welche Konten, Systeme und Daten betroffen sein könnten. Halte Beobachtungen und Zeitpunkte fest. Zur <strong>Eindämmung</strong> (<i lang="en">containment</i>) kann das Team etwa gezielt ein Konto sperren, eine betroffene Komponente isolieren oder einen gefährdeten Zugriff deaktivieren. Wähle eine Maßnahme, die weiteren Schaden begrenzt und wichtige Untersuchungsdaten möglichst erhält. <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">NIST SP 800-61 Rev. 3 zu Erkennung, Reaktion und Wiederherstellung</a></p>
+            </section>
+            <section>
+              <h2 id="veroeffentlichter-api-schluessel" tabindex="-1">Warum genügt Löschen bei einem veröffentlichten API-Schlüssel nicht?</h2>
+              <p>Ein einmal veröffentlichter API-Schlüssel kann in früheren Revisionen, Logs oder Kopien weiterexistieren. Wird er lediglich aus dem aktuellen Quellcode entfernt, kann der ausstellende Dienst ihn weiterhin als gültig akzeptieren.</p>
+              <ol>
+                <li>Widerrufe den offengelegten Schlüssel beim ausstellenden Dienst und prüfe seinen Status.</li>
+                <li>Wenn der betroffene Dienst weiterarbeiten muss, stelle für ihn gezielt einen neuen, eng begrenzten Schlüssel bereit. Sorge dafür, dass er über den vorgesehenen Geheimnisspeicher bezogen wird.</li>
+                <li>Prüfe anhand verfügbarer Protokolle, seit wann der Schlüssel offenlag, welche Rechte er hatte und ob Zugriffe oder Änderungen untersucht und korrigiert werden müssen. Entferne erreichbare Kopien und schließe die Quelle der Offenlegung.</li>
+              </ol>
+              <p>Ein wirksamer Widerruf verhindert neue Zugriffe mit diesem Schlüssel. Prüfe frühere Zugriffe und kläre, ob damit verbundene Sitzungen ebenfalls beendet werden müssen. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html#273-revocation">OWASP zum Widerruf von Geheimnissen</a></p>
+            </section>
+            <section>
+              <h2 id="wiederherstellung" tabindex="-1">Woran erkennst du einen wieder vertrauenswürdigen Zustand?</h2>
+              <p>Behebe die Ursache oder sichere den betroffenen Zugriffsweg ab, bevor du betroffene Teile wieder freigibst. Prüfe bei der Wiederherstellung (<i lang="en">recovery</i>), welche Programmstände, Einstellungen und Daten als vertrauenswürdig gelten können. Eine Sicherung kann bereits fehlerhafte Daten oder eine unsichere Einstellung enthalten. Wähle den Wiederherstellungspunkt anhand des bekannten Verlaufs und prüfe anschließend Daten, Berechtigungen und wichtige Nutzerabläufe.</p>
+              <p>Teste das Wiederherstellungsverfahren vorab in einer getrennten Umgebung. Kläre dabei, wie lange der Dienst fehlen darf und wie weit der wiederhergestellte Stand zurückliegen darf. Die Einheit <a href="../softwarequalitaet-und-betrieb/stoerungen-bewaeltigen.html#wiederherstellungsziele">Störungen bewältigen und aus ihnen lernen</a> vertieft diese Ziele und Wiederherstellungstests. Halte nach einem Vorfall fest, welche Änderung seine Wiederholung verhindert oder seine Folgen begrenzt, und prüfe ihre Wirkung.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Updates, verwertbare Protokolle und klare Zuständigkeiten helfen schon vor einem Vorfall.</li>
+                <li>Widerrufe offengelegte Zugangsdaten beim Aussteller und prüfe frühere Zugriffe.</li>
+                <li>Stelle den Betrieb anhand eines geprüften Daten- und Programmstands wieder her.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Ein API-Schlüssel stand mehrere Stunden in einem öffentlichen Repository. Der Eintrag wurde gelöscht und der reguläre Betrieb funktioniert. Kann das Team den Vorfall schließen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Prüfe zuerst, ob der Schlüssel beim Aussteller widerrufen wurde. Eine Kopie kann weiter vorhanden sein. Ermittle seinen Geltungsbereich und prüfe verfügbare Zugriffsprotokolle für die Zeit der Offenlegung. Kläre mögliche Änderungen und stelle bei Bedarf einen neuen Schlüssel mit engeren Rechten bereit. Erst wenn die Ursache behoben und der betroffene Zustand geprüft ist, lässt sich über den Abschluss entscheiden.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./abhaengigkeiten-werkzeuge-und-ki.html">
+              <span>Vorherige Einheit</span>
+              <strong>Abhängigkeiten, Entwicklungswerkzeuge und KI</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

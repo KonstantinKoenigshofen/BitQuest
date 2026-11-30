@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Was ist an einem System schützenswert, und welcher Schaden kann entstehen?">
+  <title>Schutzziele und Risiken verstehen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Schutzziele und Risiken verstehen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 1 von 7</p>
+            <h1>Schutzziele und Risiken verstehen</h1>
+            <p class="hero-intro">Was ist an einem System schützenswert, und welcher Schaden kann entstehen?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#schutzziele">Was soll geschützt werden?</a></li>
+              <li><a href="#bedrohung-schwachstelle-risiko">Was ist der Unterschied zwischen Bedrohung, Schwachstelle und Risiko?</a></li>
+              <li><a href="#bedrohungsmodell">Wie wird daraus eine prüfbare Sicherheitsanforderung?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="schutzziele" tabindex="-1">Was soll geschützt werden?</h2>
+              <dl>
+                <dt>Vertraulichkeit (<i lang="en">confidentiality</i>)</dt>
+                <dd>Informationen sind nur für berechtigte Personen oder Dienste zugänglich. Ein vertraulicher Bericht soll etwa im vorgesehenen Team bleiben.</dd>
+                <dt>Integrität (<i lang="en">integrity</i>)</dt>
+                <dd>Daten und Funktionen sind vor unzulässiger Veränderung geschützt. Bei einer Artikelmenge soll nachvollziehbar sein, welche zulässige Buchung sie geändert hat.</dd>
+                <dt>Verfügbarkeit (<i lang="en">availability</i>)</dt>
+                <dd>Berechtigte Personen und Dienste können auf die benötigten Daten und Funktionen zugreifen, wenn sie diese brauchen. Ein Dienst, dessen Prozess läuft, kann trotzdem für einen wichtigen Nutzerablauf ausfallen.</dd>
+              </dl>
+              <p>Welche Folgen eine Verletzung hat, hängt vom Einsatz ab. Ein kurzzeitig ausgefallenes Archiv kann warten. Die Änderung eines bereits freigegebenen Dokuments kann Entscheidungen auf einer falschen Grundlage auslösen. <a href="https://csrc.nist.gov/pubs/fips/199/final">NIST FIPS 199, Abschnitt 2 zu Schutzzielen und Auswirkungen</a></p>
+            </section>
+            <section>
+              <h2 id="bedrohung-schwachstelle-risiko" tabindex="-1">Was ist der Unterschied zwischen Bedrohung, Schwachstelle und Risiko?</h2>
+              <p>Eine <strong>Bedrohung</strong> (<i lang="en">threat</i>) ist ein Ereignis oder Umstand, der Schaden verursachen kann, etwa ein unberechtigter Zugriff oder eine Fehlbedienung. Eine <strong>Schwachstelle</strong> (<i lang="en">vulnerability</i>) ist eine Schwäche, die diesen Schaden ermöglicht oder erleichtert. Ein <strong>Risiko</strong> (<i lang="en">risk</i>) ergibt sich daraus, wie plausibel ein schädliches Ereignis unter den gegebenen Bedingungen ist und welche Auswirkungen es hätte.</p>
+              <p>Angenommen, ein Dienst für Dokumentexporte kann für alle Arbeitsbereiche lesen. Wird sein Dienstkonto kompromittiert, könnten Berichte aus mehreren Arbeitsbereichen offengelegt werden. Die zu weit gefassten Leserechte vergrößern den möglichen Schaden. Eine enger gefasste Rolle verringert diese Reichweite. Die Berichte innerhalb ihrer erlaubten Reichweite bleiben weiterhin schützenswert.</p>
+            </section>
+            <section>
+              <h2 id="bedrohungsmodell" tabindex="-1">Wie wird daraus eine prüfbare Sicherheitsanforderung?</h2>
+              <p>In der <strong>Bedrohungsmodellierung</strong> (<i lang="en">threat modeling</i>) skizzierst du, wie ein System benutzt wird und wie Daten zwischen seinen Teilen fließen. Beginne mit wichtigen Daten und Funktionen, den beteiligten Rollen und dem Weg einer Anfrage. Eine <strong>Vertrauensgrenze</strong> (<i lang="en">trust boundary</i>) liegt dort, wo sich Annahmen über Identität, Kontrolle oder Berechtigung ändern. Markiere zum Beispiel den Übergang vom Browser zum Server und den Übergang zu einem externen Dienst. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html">OWASP-Leitfaden zur Bedrohungsmodellierung</a></p>
+              <ol>
+                <li>Beschreibe einen möglichen Schaden an einer markierten Grenze und priorisiere ihn nach Auswirkung und Plausibilität.</li>
+                <li>Formuliere die Schutzregel so, dass du sie prüfen kannst. Der Server gibt exportierte Dokumente nur an Personen mit Leserechten für den jeweiligen Arbeitsbereich aus.</li>
+                <li>Lege einen erlaubten und einen abgelehnten Fall fest. Prüfe die Regel erneut, wenn sich Rollen, Zugriffswege oder beteiligte Dienste ändern.</li>
+              </ol>
+              <p>Die Einheit <a href="../softwarearchitektur/grundlagen.html#systemgrenze">Grundlagen der Softwarearchitektur</a> hilft, Verantwortlichkeiten und Abhängigkeiten rund um die Systemgrenze zu erfassen.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Vertraulichkeit, Integrität und Verfügbarkeit beschreiben unterschiedliche mögliche Schäden.</li>
+                <li>Ein Risiko verbindet eine plausible Bedrohung mit ihren Folgen für das konkrete System.</li>
+                <li>Aus Vertrauensgrenzen und Schadensszenarien lassen sich prüfbare Anforderungen ableiten.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Eine neue Exportfunktion soll Berichte aus mehreren Arbeitsbereichen erzeugen. Welche Sicherheitsanforderung würdest du vor der Freigabe prüfen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Prüfe, dass der Server vor dem Export den Zugriff auf jeden betroffenen Arbeitsbereich bewertet. Plane einen Fall mit berechtigtem Zugriff und einen Fall, in dem eine Person nur für einen Teil der angefragten Daten berechtigt ist. Vereinbare, ob der zweite Fall abgelehnt wird oder ausschließlich die erlaubten Daten liefert. So prüfst du den Schutz vor Offenlegung an der Grenze, an der die Daten ausgegeben werden.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./identitaet-und-berechtigungen.html">
+              <span>Nächste Einheit</span>
+              <strong>Identität und Berechtigungen</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

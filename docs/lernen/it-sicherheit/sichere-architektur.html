@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Wie begrenzt man den Schaden, wenn eine Komponente ausfällt oder ein Konto kompromittiert wird?">
+  <title>Sichere Architektur und sichere Voreinstellungen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Sichere Architektur und sichere Voreinstellungen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 5 von 7</p>
+            <h1>Sichere Architektur und sichere Voreinstellungen</h1>
+            <p class="hero-intro">Wie begrenzt man den Schaden, wenn eine Komponente ausfällt oder ein Konto kompromittiert wird?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#rechte-und-isolation">Wie begrenzt du die Reichweite eines Vorfalls?</a></li>
+              <li><a href="#mehrere-schutzebenen">Wann helfen mehrere Schutzebenen?</a></li>
+              <li><a href="#sichere-voreinstellungen">Was gilt ohne ausdrückliche Freigabe?</a></li>
+              <li><a href="#berechtigungspruefung-bei-ausfall">Was passiert, wenn der Berechtigungsdienst ausfällt?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="rechte-und-isolation" tabindex="-1">Wie begrenzt du die Reichweite eines Vorfalls?</h2>
+              <p>Gib Komponenten und Umgebungen <strong>getrennte Berechtigungen</strong>. Ein Benachrichtigungsdienst kann etwa nur die Daten lesen, die er für eine Nachricht braucht. Ein Build für eine Testumgebung braucht keine Zugangsdaten für die Produktion. Wird eine dieser Identitäten kompromittiert, begrenzt die Trennung, welche weiteren Ressourcen erreichbar sind.</p>
+              <p><strong>Isolation</strong> (<i lang="en">isolation</i>) begrenzt, welche Daten, Prozesse oder Netzwerkverbindungen eine Komponente nutzen kann. Ergänze die Trennung um geprüfte Identitäten und Berechtigungen. Die Zugehörigkeit zu einem internen Netz ist für sich genommen kein Berechtigungsnachweis. Gemeinsam genutzte Administrationsrechte und Infrastruktur können weiterhin Verbindungen zwischen Bereichen schaffen. <a href="https://csrc.nist.gov/pubs/sp/800/207/final">NIST SP 800-207, Abschnitt 2 zu Zero Trust</a></p>
+            </section>
+            <section>
+              <h2 id="mehrere-schutzebenen" tabindex="-1">Wann helfen mehrere Schutzebenen?</h2>
+              <p>Bei <strong>mehreren Schutzebenen</strong> (<i lang="en">defense in depth</i>) fangen verschiedene Kontrollen unterschiedliche Fehler ab. Ein Server prüft den Zugriff auf einen Datensatz, während das Datenbankkonto zusätzlich auf benötigte Tabellen und Operationen beschränkt bleibt. Das Datenbankrecht kann den Schaden eines Fehlers im Server begrenzen. Innerhalb der erlaubten Tabelle kann trotzdem weiterhin ein Datensatz falsch offengelegt werden.</p>
+              <p>Prüfe, ob dieselbe Fehlkonfiguration mehrere Kontrollen gleichzeitig ausschalten könnte. Eine klare Aufteilung von Aufgaben und Berechtigungen macht diese Abhängigkeiten sichtbar. Dazu passen <a href="../softwarearchitektur/modularisierung-und-schnittstellen.html#grenzen-pruefen">tragfähige Modulgrenzen und Schnittstellen</a>.</p>
+            </section>
+            <section>
+              <h2 id="sichere-voreinstellungen" tabindex="-1">Was gilt ohne ausdrückliche Freigabe?</h2>
+              <p><strong>Sichere Voreinstellungen</strong> (<i lang="en">secure defaults</i>) begrenzen den Zugriff von Anfang an. Ein neu erstellter interner Bericht kann zunächst privat sein und wird gezielt freigegeben. Bei <strong>standardmäßiger Ablehnung</strong> (<i lang="en">deny by default</i>) benötigt jeder Zugriff eine passende Erlaubnis. Teste auch neue Schnittstellen und Konfigurationen auf diese Eigenschaft. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#deny-by-default">OWASP zu standardmäßiger Ablehnung</a></p>
+            </section>
+            <section>
+              <h2 id="berechtigungspruefung-bei-ausfall" tabindex="-1">Was passiert, wenn der Berechtigungsdienst ausfällt?</h2>
+              <p>Wenn eine erforderliche Berechtigung nicht verlässlich feststeht, verweigere den geschützten Zugriff oder verschiebe ihn. Dieses Verhalten heißt <strong>im Zweifel verweigern</strong> (<i lang="en">fail closed</i>). Es schützt die Vertraulichkeit und kann zugleich dazu führen, dass Berechtigte die Funktion zeitweise nicht nutzen können.</p>
+              <p>Plane diese Folge vorab ein. Ein als öffentlich definierter Ablauf kann unabhängig verfügbar bleiben. Für geschützte Funktionen helfen verlässliche Ersatzwege, etwa eine redundant betriebene Berechtigungsprüfung mit denselben Regeln. Eine alte Entscheidung ist nur dann eine geeignete Grundlage, wenn Gültigkeit und Umgang mit widerrufenen Rechten bewusst geregelt und geprüft sind. Welche Unsicherheit nach einem Timeout bleibt, erklärt <a href="../netzwerke-und-verteilte-systeme/teilausfaelle-und-wiederholungen.html#timeout">Teilausfälle und sichere Wiederholungen</a>.</p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Getrennte Identitäten und Isolation begrenzen, welche Ressourcen ein Vorfall erreichen kann.</li>
+                <li>Schutzebenen helfen besonders, wenn sie unterschiedliche Fehler abfangen.</li>
+                <li>Plane vorab, welche Funktionen bei einer fehlgeschlagenen Berechtigungsprüfung verfügbar bleiben dürfen.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>Der Berechtigungsdienst antwortet nicht. Die Anwendung bietet öffentliche Produktdaten und vertrauliche Rechnungen an. Welche Funktionen würdest du verfügbar lassen?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Die öffentlichen Produktdaten können verfügbar bleiben, wenn sie unabhängig bereitgestellt werden und dort keine vertraulichen Angaben enthalten sind. Bei Rechnungen muss die Anwendung vor dem Zugriff eine gültige Erlaubnis feststellen. Fehlt sie wegen des Ausfalls, lehne den Zugriff vorübergehend ab oder nutze eine verlässliche Ersatzprüfung. Das schützt Rechnungen und begrenzt zugleich den Ausfall auf geschützte Funktionen.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./daten-schluessel-und-geheimnisse.html">
+              <span>Vorherige Einheit</span>
+              <strong>Daten, Schlüssel und Geheimnisse</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./abhaengigkeiten-werkzeuge-und-ki.html">
+              <span>Nächste Einheit</span>
+              <strong>Abhängigkeiten, Entwicklungswerkzeuge und KI</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>

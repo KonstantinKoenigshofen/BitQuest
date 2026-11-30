@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6f8">
+  <meta name="description" content="Welche Angaben darf eine Anwendung übernehmen, und was muss sie selbst prüfen?">
+  <title>Vertrauensgrenzen in Anwendungen · BitQuest</title>
+  <link rel="icon" href="../../favicon.png" type="image/png">
+  <link rel="stylesheet" href="../../styles.css?v=11">
+</head>
+<body>
+  <a class="skip-link" href="#inhalt">Zum Inhalt</a>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="BitQuest">
+      <a class="wordmark" href="../../index.html">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>BitQuest
+      </a>
+      <nav class="topic-nav" aria-label="Themenbereiche">
+        <a href="../softwarearchitektur/index.html">Softwarearchitektur</a>
+        <a href="../deep-learning/index.html">Deep Learning</a>
+        <a href="../datenbanktechnologien/index.html">Datenbanktechnologien</a>
+        <a href="../softwarequalitaet-und-betrieb/index.html">Softwarequalität und Betrieb</a>
+        <a href="../netzwerke-und-verteilte-systeme/index.html">Netzwerke und verteilte Systeme</a>
+        <a href="./index.html">IT-Sicherheit</a>
+      </nav>
+    </aside>
+    <div class="workspace">
+      <header class="toolbar">
+        <nav class="breadcrumbs" aria-label="Pfadnavigation">
+          <a href="../../index.html">Startseite</a>
+          <a href="./index.html">IT-Sicherheit</a>
+          <span aria-current="page">Vertrauensgrenzen in Anwendungen</span>
+        </nav>
+      </header>
+      <main class="content" id="inhalt" tabindex="-1">
+        <header class="hero">
+          <div>
+            <p class="lesson-position">Einheit 3 von 7</p>
+            <h1>Vertrauensgrenzen in Anwendungen</h1>
+            <p class="hero-intro">Welche Angaben darf eine Anwendung übernehmen, und was muss sie selbst prüfen?</p>
+          </div>
+        </header>
+        <div class="lesson-layout">
+          <nav class="lesson-toc" aria-labelledby="auf-dieser-seite">
+            <h2 id="auf-dieser-seite">Auf dieser Seite</h2>
+            <ul>
+              <li><a href="#fluss-und-grenzen">Was darf jede Komponente über ihre Eingaben annehmen?</a></li>
+              <li><a href="#berechtigungen-und-validierung">Welche Prüfungen gehören auf den Server?</a></li>
+              <li><a href="#abfragen-und-ausgabe">Wie bleiben Werte Daten, wenn ein anderes System sie verarbeitet?</a></li>
+              <li><a href="#merksaetze-und-verstaendnisfrage">Merksätze und Verständnisfrage</a></li>
+            </ul>
+          </nav>
+          <article class="lesson-body">
+            <section>
+              <h2 id="fluss-und-grenzen" tabindex="-1">Was darf jede Komponente über ihre Eingaben annehmen?</h2>
+              <p>Der <strong>Browser</strong> sendet Eingaben, gewünschte Aktionen und Angaben zu Ressourcen. Der <strong>Server</strong> behandelt diese als Anfrage und ermittelt Berechtigungen aus überprüften Identitäten und seinen Regeln. Die <strong>Datenbank</strong> beschränkt den Zugriff des verwendeten Dienstkontos und setzt Regeln des Schemas durch. Sie kennt die Rechte der Person im Browser nur, wenn das System sie ausdrücklich und verlässlich überträgt. Mehr dazu in <a href="../datenbanktechnologien/anwendung-und-betrieb.html#rechte-und-datenschutz">Datenbanken in Anwendung und Betrieb</a>.</p>
+              <p>Auch externe Dienste liefern Eingaben. Eine abgesicherte Verbindung kann die Identität des Gegenübers prüfen. Für die empfangenen Daten bleiben Struktur, Bedeutung und erlaubte Wirkung zu prüfen. Ein gelieferter Status darf zum Beispiel nur dann einen eigenen Auftrag als erledigt markieren, wenn Quelle und Zuordnung dafür vorgesehen sind. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html">OWASP-Leitfaden zur Eingabevalidierung</a></p>
+            </section>
+            <section>
+              <h2 id="berechtigungen-und-validierung" tabindex="-1">Welche Prüfungen gehören auf den Server?</h2>
+              <p><strong>Serverseitige Berechtigungsprüfung</strong> entscheidet, ob die angefragte Handlung für dieses Konto an dieser Ressource zulässig ist. Eine ausgeblendete Schaltfläche vereinfacht die Oberfläche. Die Entscheidung fällt beim Server, weil die Schnittstelle auch Anfragen außerhalb dieser Oberfläche erhält. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html#validate-the-permissions-on-every-request">OWASP zur Prüfung von Berechtigungen bei jeder Anfrage</a></p>
+              <p><strong>Eingabevalidierung</strong> (<i lang="en">input validation</i>) prüft Struktur und Bedeutung. Eine Bestellmenge muss etwa eine ganze Zahl sein und im erlaubten Bereich liegen. Eine Prüfung im Browser liefert früh Feedback. Der Server wiederholt die maßgebliche Prüfung, bevor er Daten weiterverarbeitet. Ein fachlich plausibler Wert kann trotzdem von einem Konto stammen, das die Handlung nicht ausführen darf. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html#input-validation-strategies">OWASP zu Validierungsstrategien</a></p>
+            </section>
+            <section>
+              <h2 id="abfragen-und-ausgabe" tabindex="-1">Wie bleiben Werte Daten, wenn ein anderes System sie verarbeitet?</h2>
+              <p>Eine <strong>parametrisierte Abfrage</strong> (<i lang="en">parameterized query</i>) hält den Aufbau der SQL-Anweisung fest und übergibt Werte getrennt als Parameter. Die Datenbank verarbeitet sie als Werte innerhalb der vorgesehenen Struktur. Wenn ein Teil der Struktur variieren muss, etwa eine Sortierspalte, wähle ihn aus vorab zugelassenen Varianten. Die Parametrisierung entscheidet weder über fachlich zulässige Werte noch darüber, wer die Ergebnisse sehen darf. <a href="https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html#parameterized-queries">OWASP zu parametrisierten Abfragen</a></p>
+              <p><strong>Kontextgerechte Ausgabekodierung</strong> (<i lang="en">context-aware output encoding</i>) sorgt dafür, dass der Empfänger Daten in der gewünschten Rolle versteht. Ein angezeigter Name soll im HTML als Text erscheinen. Verwende eine Textausgabe oder eine Kodierung für genau diesen Kontext. HTML-Text, HTML-Attribute und URLs haben unterschiedliche Regeln. Auch gespeicherte Daten brauchen an der Ausgabestelle die passende Behandlung. <a href="https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html#output-encoding">OWASP zur Ausgabekodierung</a></p>
+            </section>
+            <section>
+              <h2 id="merksaetze-und-verstaendnisfrage" tabindex="-1">Merksätze</h2>
+              <ul>
+                <li>Eine Vertrauensgrenze verlangt Prüfungen passend zu der Wirkung der Anfrage.</li>
+                <li>Berechtigungsprüfung und Validierung beantworten verschiedene Fragen.</li>
+                <li>Gebundene Werte schützen die Struktur der Abfrage. Ausgabekodierung schützt den Zielkontext.</li>
+              </ul>
+              <h3>Verständnisfrage</h3>
+              <p>In einer Oberfläche ist „Löschen“ für Lesekonten ausgeblendet. Das Team prüft außerdem, ob die Dokumentkennung gültig aussieht. Welche Prüfung fehlt vor der Freigabe?</p>
+              <details>
+                <summary>Musterantwort</summary>
+                <p>Der Server muss bei einer Löschanfrage prüfen, ob das angemeldete Konto genau dieses Dokument löschen darf. Eine formal gültige Kennung belegt kein Recht auf das Dokument. Prüfe mit einem Lesekonto in der Testumgebung, dass der Server die Aktion ablehnt und das Dokument erhalten bleibt.</p>
+              </details>
+            </section>
+          </article>
+          <nav class="lesson-nav" aria-label="Lernreihenfolge">
+            <a href="./identitaet-und-berechtigungen.html">
+              <span>Vorherige Einheit</span>
+              <strong>Identität und Berechtigungen</strong>
+            </a>
+            <a href="./index.html">
+              <span>Zur Übersicht</span>
+              <strong>IT-Sicherheit</strong>
+            </a>
+            <a href="./daten-schluessel-und-geheimnisse.html">
+              <span>Nächste Einheit</span>
+              <strong>Daten, Schlüssel und Geheimnisse</strong>
+            </a>
+          </nav>
+        </div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
